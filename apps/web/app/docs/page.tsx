@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const registryConfig = `{
   "$schema": "https://ui.shadcn.com/schema.json",
   "registries": {
-    "@pixeldosa": "https://pixeldosa.akshayjayan.com/r/{name}.json"
+    "@pixeldosa": "https://ui.pixeldosa.akshayjayan.com/r/{name}.json"
   }
 }`;
 

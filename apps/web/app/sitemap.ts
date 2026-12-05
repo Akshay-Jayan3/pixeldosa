@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://pixeldosa.akshayjayan.com";
+const siteUrl = "https://ui.pixeldosa.akshayjayan.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

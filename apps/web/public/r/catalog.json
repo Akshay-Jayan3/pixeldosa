@@ -2,8 +2,8 @@
   "name": "pixeldosa",
   "title": "PixelDosa UI",
   "description": "Interface components for AI products: agent state, approval and handoff, generation workspaces, and run management. Each entry carries a JSON Schema for its props, its callbacks with their arguments, and the design reasoning behind it. Protocol-neutral — map it onto A2UI, AG-UI, an MCP server or your own renderer.",
-  "homepage": "https://pixeldosa.akshayjayan.com",
-  "registry": "https://pixeldosa.akshayjayan.com/r/registry.json",
+  "homepage": "https://ui.pixeldosa.akshayjayan.com",
+  "registry": "https://ui.pixeldosa.akshayjayan.com/r/registry.json",
   "components": [
     {
       "name": "activity-trail",
@@ -21,8 +21,8 @@
         "from": "@/components/ui/activity-trail",
         "named": "ActivityTrail"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/activity-trail.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/activity-trail",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/activity-trail.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/activity-trail",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -150,8 +150,8 @@
         "from": "@/components/ui/agent-ask",
         "named": "AgentAsk"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-ask.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-ask",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-ask.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-ask",
       "element": "form",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -363,8 +363,8 @@
         "from": "@/components/ui/agent-console",
         "named": "AgentConsole"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-console.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-console",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-console.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-console",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -817,8 +817,8 @@
         "from": "@/components/ui/agent-figure",
         "named": "AgentFigure"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-figure.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-figure",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-figure.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-figure",
       "element": "span",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -906,8 +906,8 @@
         "from": "@/components/ui/agent-memory",
         "named": "AgentMemory"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-memory.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-memory",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-memory.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-memory",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1043,8 +1043,8 @@
         "from": "@/components/ui/agent-plan",
         "named": "AgentPlan"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-plan.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-plan",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-plan.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-plan",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1178,8 +1178,8 @@
         "from": "@/components/ui/agent-presence",
         "named": "AgentPresence"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-presence.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-presence",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-presence.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-presence",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1259,8 +1259,8 @@
         "from": "@/components/ui/agent-schedule",
         "named": "AgentSchedule"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-schedule.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-schedule",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-schedule.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-schedule",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1395,8 +1395,8 @@
         "from": "@/components/ui/agent-steer",
         "named": "AgentSteer"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/agent-steer.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/agent-steer",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/agent-steer.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/agent-steer",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1517,8 +1517,8 @@
         "from": "@/components/ui/ai-action-toolbar",
         "named": "AIActionToolbar"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-action-toolbar.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-action-toolbar",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-action-toolbar.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-action-toolbar",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1673,8 +1673,8 @@
         "from": "@/components/ui/ai-approval-gate",
         "named": "AIApprovalGate"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-approval-gate.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-approval-gate",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-approval-gate.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-approval-gate",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1819,8 +1819,8 @@
         "from": "@/components/ui/ai-chat-experience",
         "named": "AIChatExperience"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-chat-experience.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-chat-experience",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-chat-experience.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-chat-experience",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2278,8 +2278,8 @@
         "from": "@/components/ui/ai-context-surface",
         "named": "AIContextSurface"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-context-surface.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-context-surface",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-context-surface.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-context-surface",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "AIContextSurface",
@@ -2354,8 +2354,8 @@
         "from": "@/components/ui/ai-disclosure",
         "named": "AIDisclosure"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-disclosure.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-disclosure",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-disclosure.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-disclosure",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2475,8 +2475,8 @@
         "from": "@/components/ui/ai-form-fill",
         "named": "AIFormFill"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-form-fill.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-form-fill",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-form-fill.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-form-fill",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2622,8 +2622,8 @@
         "from": "@/components/ui/ai-triage-table",
         "named": "AITriageTable"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ai-triage-table.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ai-triage-table",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ai-triage-table.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ai-triage-table",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2745,8 +2745,8 @@
         "from": "@/components/ui/autonomy-control",
         "named": "AutonomyControl"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/autonomy-control.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/autonomy-control",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/autonomy-control.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/autonomy-control",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2861,8 +2861,8 @@
         "from": "@/components/ui/button",
         "named": "Button"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/button.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/button",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/button.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/button",
       "element": "button",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2904,8 +2904,8 @@
         "from": "@/components/ui/card",
         "named": "Card"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/card.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/card",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/card.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/card",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2934,8 +2934,8 @@
         "from": "@/components/ui/code-block",
         "named": "CodeBlock"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/code-block.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/code-block",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/code-block.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/code-block",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3013,8 +3013,8 @@
         "from": "@/components/ui/command-menu",
         "named": "CommandMenu"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/command-menu.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/command-menu",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/command-menu.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/command-menu",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "CommandMenu",
@@ -3178,8 +3178,8 @@
         "from": "@/components/ui/compare-view",
         "named": "CompareView"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/compare-view.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/compare-view",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/compare-view.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/compare-view",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3353,8 +3353,8 @@
         "from": "@/components/ui/confidence-meter",
         "named": "ConfidenceMeter"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/confidence-meter.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/confidence-meter",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/confidence-meter.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/confidence-meter",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "ConfidenceMeter",
@@ -3397,8 +3397,8 @@
         "from": "@/components/ui/conversion-cta",
         "named": "ConversionCta"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/conversion-cta.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/conversion-cta",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/conversion-cta.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/conversion-cta",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "ConversionCta",
@@ -3483,8 +3483,8 @@
         "from": "@/components/ui/cost-estimate",
         "named": "CostEstimate"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/cost-estimate.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/cost-estimate",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/cost-estimate.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/cost-estimate",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3647,8 +3647,8 @@
         "from": "@/components/ui/credits-meter",
         "named": "CreditsMeter"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/credits-meter.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/credits-meter",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/credits-meter.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/credits-meter",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3736,8 +3736,8 @@
         "from": "@/components/ui/customer-proof",
         "named": "CustomerProof"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/customer-proof.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/customer-proof",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/customer-proof.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/customer-proof",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "CustomerProof",
@@ -3812,8 +3812,8 @@
         "from": "@/components/ui/diff-accept",
         "named": "DiffAccept"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/diff-accept.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/diff-accept",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/diff-accept.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/diff-accept",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "DiffAccept",
@@ -3882,8 +3882,8 @@
         "from": "@/components/ui/draft-mode",
         "named": "DraftMode"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/draft-mode.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/draft-mode",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/draft-mode.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/draft-mode",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4019,8 +4019,8 @@
         "from": "@/components/ui/faq-section",
         "named": "FaqSection"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/faq-section.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/faq-section",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/faq-section.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/faq-section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "FaqSection",
@@ -4124,8 +4124,8 @@
         "from": "@/components/ui/feature-comparison",
         "named": "FeatureComparison"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/feature-comparison.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/feature-comparison",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/feature-comparison.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/feature-comparison",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "FeatureComparison",
@@ -4257,8 +4257,8 @@
         "from": "@/components/ui/field",
         "named": "Field"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/field.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/field",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/field.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/field",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4297,8 +4297,8 @@
         "from": "@/components/ui/generation-job",
         "named": "GenerationJob"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/generation-job.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/generation-job",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/generation-job.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/generation-job",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4483,8 +4483,8 @@
         "from": "@/components/ui/generation-placeholder",
         "named": "GenerationPlaceholder"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/generation-placeholder.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/generation-placeholder",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/generation-placeholder.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/generation-placeholder",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4612,8 +4612,8 @@
         "from": "@/components/ui/ghost-input",
         "named": "GhostInput"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/ghost-input.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/ghost-input",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/ghost-input.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/ghost-input",
       "element": "input",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4699,8 +4699,8 @@
         "from": "@/components/ui/human-handoff",
         "named": "HumanHandoff"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/human-handoff.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/human-handoff",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/human-handoff.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/human-handoff",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4813,8 +4813,8 @@
         "from": "@/components/ui/image-studio",
         "named": "ImageStudio"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/image-studio.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/image-studio",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/image-studio.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/image-studio",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6936,8 +6936,8 @@
         "from": "@/components/ui/inline-citations",
         "named": "CitedText"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/inline-citations.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/inline-citations",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/inline-citations.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/inline-citations",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7112,8 +7112,8 @@
         "from": "@/components/ui/integrations-showcase",
         "named": "IntegrationsShowcase"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/integrations-showcase.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/integrations-showcase",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/integrations-showcase.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/integrations-showcase",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "IntegrationsShowcase",
@@ -7180,8 +7180,8 @@
         "from": "@/components/ui/intent-preview",
         "named": "IntentPreview"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/intent-preview.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/intent-preview",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/intent-preview.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/intent-preview",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7298,8 +7298,8 @@
         "from": "@/components/ui/live-status-line",
         "named": "LiveStatusLine"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/live-status-line.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/live-status-line",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/live-status-line.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/live-status-line",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7381,8 +7381,8 @@
         "from": "@/components/ui/media-result",
         "named": "MediaResult"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/media-result.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/media-result",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/media-result.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/media-result",
       "element": "figure",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7532,8 +7532,8 @@
         "from": "@/components/ui/message",
         "named": "Message"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/message.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/message",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/message.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/message",
       "element": "article",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7733,8 +7733,8 @@
         "from": "@/components/ui/message-scroller",
         "named": "MessageScroller"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/message-scroller.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/message-scroller",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/message-scroller.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/message-scroller",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7825,8 +7825,8 @@
         "from": "@/components/ui/overlay",
         "named": "OverlayContent"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/overlay.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/overlay",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/overlay.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/overlay",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "OverlayContent",
@@ -7878,8 +7878,8 @@
         "from": "@/components/ui/parameter-panel",
         "named": "ParameterPanel"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/parameter-panel.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/parameter-panel",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/parameter-panel.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/parameter-panel",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8054,8 +8054,8 @@
         "from": "@/components/ui/pricing-section",
         "named": "PricingSection"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/pricing-section.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/pricing-section",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/pricing-section.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/pricing-section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "PricingSection",
@@ -8178,8 +8178,8 @@
         "from": "@/components/ui/product-hero",
         "named": "ProductHero"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/product-hero.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/product-hero",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/product-hero.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/product-hero",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "ProductHero",
@@ -8300,8 +8300,8 @@
         "from": "@/components/ui/product-spotlight",
         "named": "ProductSpotlight"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/product-spotlight.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/product-spotlight",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/product-spotlight.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/product-spotlight",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "ProductSpotlight",
@@ -8413,8 +8413,8 @@
         "from": "@/components/ui/progressive-reveal",
         "named": "ProgressiveReveal"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/progressive-reveal.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/progressive-reveal",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/progressive-reveal.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/progressive-reveal",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "ProgressiveReveal",
@@ -8491,8 +8491,8 @@
         "from": "@/components/ui/prompt-composer",
         "named": "PromptComposer"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/prompt-composer.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/prompt-composer",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/prompt-composer.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/prompt-composer",
       "element": "form",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8692,8 +8692,8 @@
         "from": "@/components/ui/reasoning-stream",
         "named": "ReasoningStream"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/reasoning-stream.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/reasoning-stream",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/reasoning-stream.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/reasoning-stream",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8748,8 +8748,8 @@
         "from": "@/components/ui/response-feedback",
         "named": "ResponseFeedback"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/response-feedback.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/response-feedback",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/response-feedback.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/response-feedback",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8831,8 +8831,8 @@
         "from": "@/components/ui/response-versions",
         "named": "ResponseVersions"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/response-versions.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/response-versions",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/response-versions.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/response-versions",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8975,8 +8975,8 @@
         "from": "@/components/ui/run-inbox",
         "named": "RunInbox"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/run-inbox.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/run-inbox",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/run-inbox.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/run-inbox",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9101,8 +9101,8 @@
         "from": "@/components/ui/select",
         "named": "Select"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/select.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/select",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/select.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/select",
       "element": "button",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9222,8 +9222,8 @@
         "from": "@/components/ui/selection-actions",
         "named": "SelectionActions"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/selection-actions.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/selection-actions",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/selection-actions.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/selection-actions",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "SelectionActions",
@@ -9364,8 +9364,8 @@
         "from": "@/components/ui/smart-field",
         "named": "SmartField"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/smart-field.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/smart-field",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/smart-field.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/smart-field",
       "element": "input",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9513,8 +9513,8 @@
         "from": "@/components/ui/split-button",
         "named": "SplitButton"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/split-button.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/split-button",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/split-button.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/split-button",
       "element": "button",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9664,8 +9664,8 @@
         "from": "@/components/ui/suggestions",
         "named": "Suggestions"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/suggestions.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/suggestions",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/suggestions.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/suggestions",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9763,8 +9763,8 @@
         "from": "@/components/ui/thinking-experience",
         "named": "ThinkingExperience"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/thinking-experience.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/thinking-experience",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/thinking-experience.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/thinking-experience",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10243,8 +10243,8 @@
         "from": "@/components/ui/tool-call-card",
         "named": "ToolCallCard"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/tool-call-card.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/tool-call-card",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/tool-call-card.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/tool-call-card",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10403,8 +10403,8 @@
         "from": "@/components/ui/use-case-explorer",
         "named": "UseCaseExplorer"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/use-case-explorer.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/use-case-explorer",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/use-case-explorer.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/use-case-explorer",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "UseCaseExplorer",
@@ -10479,8 +10479,8 @@
         "from": "@/components/ui/variation-grid",
         "named": "VariationGrid"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/variation-grid.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/variation-grid",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/variation-grid.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/variation-grid",
       "element": "section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10676,8 +10676,8 @@
         "from": "@/components/ui/workflow-section",
         "named": "WorkflowSection"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/workflow-section.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/workflow-section",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/workflow-section.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/workflow-section",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "WorkflowSection",
@@ -10785,8 +10785,8 @@
         "from": "@/components/ui/workflow-stepper",
         "named": "WorkflowStepper"
       },
-      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/workflow-stepper.json",
-      "docs": "https://pixeldosa.akshayjayan.com/docs/components/workflow-stepper",
+      "install": "npx shadcn@latest add https://ui.pixeldosa.akshayjayan.com/r/workflow-stepper.json",
+      "docs": "https://ui.pixeldosa.akshayjayan.com/docs/components/workflow-stepper",
       "element": "div",
       "props": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

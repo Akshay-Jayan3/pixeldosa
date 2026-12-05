@@ -52,7 +52,7 @@ export function buildComponentMarkdown(item: RegistryItem, doc: Doc | null): str
   return sections.join("\n");
 }
 
-export const SITE_URL = "https://pixeldosa.akshayjayan.com";
+export const SITE_URL = "https://ui.pixeldosa.akshayjayan.com";
 
 const AGENT_GUIDE_PATH = resolve(
   process.cwd(),

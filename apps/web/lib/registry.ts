@@ -40,9 +40,9 @@ const REGISTRY_PRO_SRC = resolve(process.cwd(), "../../packages/ui/src/registry-
 
 /** What a buyer adds to components.json so `@pixeldosa-pro/<name>` installs with their key. */
 export const PRO_REGISTRY_CONFIG = `"registries": {
-  "@pixeldosa": "https://pixeldosa.akshayjayan.com/r/{name}.json",
+  "@pixeldosa": "https://ui.pixeldosa.akshayjayan.com/r/{name}.json",
   "@pixeldosa-pro": {
-    "url": "https://pixeldosa.akshayjayan.com/api/registry/{name}",
+    "url": "https://ui.pixeldosa.akshayjayan.com/api/registry/{name}",
     "headers": { "Authorization": "Bearer \${PIXELDOSA_PRO_KEY}" }
   }
 }`;
