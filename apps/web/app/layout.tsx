@@ -8,7 +8,7 @@ import "@fontsource/kalam/400.css";
 import "@fontsource/kalam/700.css";
 import "./globals.css";
 
-const siteUrl = "https://pixeldosa.akshayjayan.com";
+const siteUrl = "https://ui.pixeldosa.akshayjayan.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

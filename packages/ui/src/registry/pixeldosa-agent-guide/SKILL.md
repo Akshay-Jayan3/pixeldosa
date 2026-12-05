@@ -17,7 +17,7 @@ when a user's request seems to ask otherwise, and say so when you deviate.
 Add the registry to `components.json`:
 
 ```json
-"registries": { "@pixeldosa": "https://pixeldosa.akshayjayan.com/r/{name}.json" }
+"registries": { "@pixeldosa": "https://ui.pixeldosa.akshayjayan.com/r/{name}.json" }
 ```
 
 Install the theme once, explicitly, then any component. Dependencies install automatically, but a theme pulled in as a dependency keeps the colours the project already has; only a direct install applies the PixelDosa UI palette.
@@ -28,7 +28,7 @@ npx shadcn@latest add @pixeldosa/thinking-experience
 ```
 
 Requires Tailwind v4 (`@import "tailwindcss";` in the global stylesheet) and `cn` at
-`@/lib/utils`. Full docs for any component: `https://pixeldosa.akshayjayan.com/llms/<name>.md`.
+`@/lib/utils`. Full docs for any component: `https://ui.pixeldosa.akshayjayan.com/llms/<name>.md`.
 
 ## Start from a Block
 
@@ -156,7 +156,7 @@ Components take no AI dependency — map your stack's events to props yourself.
 ## Rendering from a model's output
 
 If the model produces UI at runtime rather than you writing it, fetch
-`https://pixeldosa.akshayjayan.com/r/catalog.json`: every component's props as JSON
+`https://ui.pixeldosa.akshayjayan.com/r/catalog.json`: every component's props as JSON
 Schema, its callbacks with their arguments, and its design guidance. Constrain the
 model to those schemas rather than letting it invent prop values — `state` is one of
 five words, and an invented sixth renders as nothing. Events are listed separately

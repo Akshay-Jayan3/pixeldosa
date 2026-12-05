@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://pixeldosa.akshayjayan.com/sitemap.xml",
+    sitemap: "https://ui.pixeldosa.akshayjayan.com/sitemap.xml",
   };
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "pixeldosa",
-  "homepage": "https://pixeldosa.akshayjayan.com",
+  "homepage": "https://ui.pixeldosa.akshayjayan.com",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -8503,7 +8503,7 @@
           "type": "registry:file"
         }
       ],
-      "docs": "Installs to .claude/skills/pixeldosa/SKILL.md, where Claude Code discovers it automatically. For Cursor, Copilot, or other agents, reference this file from your rules or AGENTS.md, or point the agent at https://pixeldosa.akshayjayan.com/llms.txt.",
+      "docs": "Installs to .claude/skills/pixeldosa/SKILL.md, where Claude Code discovers it automatically. For Cursor, Copilot, or other agents, reference this file from your rules or AGENTS.md, or point the agent at https://ui.pixeldosa.akshayjayan.com/llms.txt.",
       "meta": {
         "engineeringNotes": "Coding agents already find and install PixelDosa UI through the shadcn MCP server and CLI search, because every registry description was written for cold LLM comprehension. What they could not do was use the components well: nothing stopped an agent from wiring an AI value straight into data or adding an Accept all button, since those decisions live in the design system's judgment rather than its props. This item transfers that judgment into the consumer's repository as a plain markdown skill, so the rules travel with the code instead of staying on a docs site the agent may never read. It is the same source the site's llms.txt draws its rules from, so the two cannot drift. It ships as registry:file with no dependencies, consistent with the principle that PixelDosa UI never requires an agent stack.",
         "motionNotes": "No motion — this item is a documentation file, not a component. It does, however, carry the system's motion rules to agents in written form: motion means the machine is busy and stillness means it is the user's turn, shimmer is reserved for active status verbs, completed text is never revealed character by character, and prefers-reduced-motion is always respected rather than overridden."

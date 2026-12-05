@@ -138,7 +138,7 @@ if (problems.length > 0) {
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: pro ? "pixeldosa-pro" : "pixeldosa",
-  homepage: "https://pixeldosa.akshayjayan.com",
+  homepage: "https://ui.pixeldosa.akshayjayan.com",
   items,
 };
 

@@ -28,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, "..");
 const outFile = resolve(webRoot, "public/r/catalog.json");
 
-const HOMEPAGE = "https://pixeldosa.akshayjayan.com";
+const HOMEPAGE = "https://ui.pixeldosa.akshayjayan.com";
 
 type ComponentSchema = {
   component: string;
