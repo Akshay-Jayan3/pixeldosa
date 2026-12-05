@@ -18,7 +18,7 @@ export default function AIApprovalGateDemo() {
 
   if (outcome) {
     return (
-      <div className="flex w-full max-w-md flex-col items-start gap-3">
+      <div className="flex w-full max-w-2xl flex-col items-start gap-3">
         <p className="animate-[pd-fade-in_var(--pd-duration-base)_var(--pd-ease-decelerate)_both] rounded-md border bg-card p-3 text-sm text-foreground motion-reduce:animate-none">
           {outcome}
         </p>
@@ -34,10 +34,21 @@ export default function AIApprovalGateDemo() {
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-2xl">
       <AIApprovalGate
         headingLevel={2}
-        action="Send the Q3 reconciliation summary to 243 contacts"
+        actor="Growth agent"
+        actionType="Message"
+        timestamp="just now"
+        action="Email 1,284 trial users"
+        summary="Sends to customers outside the team"
+        previewLabel="Message"
+        preview={(
+          <div className="flex flex-col gap-3 text-sm text-foreground">
+            <p>Subject: New plans, same price for you</p>
+            <p>Hi {"{first_name}"}, we're changing our plans on Monday. As a trial user you keep today's price for a year.</p>
+          </div>
+        )}
         risk="high"
         reversible={false}
         busy={busy}
@@ -55,6 +66,7 @@ export default function AIApprovalGateDemo() {
         ]}
         onApprove={() => settle("approve", "Sent to 243 contacts.")}
         onReject={() => settle("reject", "Rejected — nothing was sent.")}
+        editLabel="Edit"
         onEdit={() => setOutcome("Opened the draft for editing before sending.")}
       />
     </div>

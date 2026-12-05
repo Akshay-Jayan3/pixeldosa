@@ -13,6 +13,8 @@ export interface AIContextSurfaceProps {
   generatedAt?: string | Date;
   /** Accessible label and visible text for the collapsed trigger. */
   triggerLabel?: string;
+  /** Additional review details displayed inside the disclosure. */
+  children?: React.ReactNode;
   className?: string;
 }
 
@@ -49,6 +51,7 @@ function AIContextSurface({
   model,
   generatedAt,
   triggerLabel = "Why this?",
+  children,
   className,
 }: AIContextSurfaceProps) {
   const [open, setOpen] = React.useState(false);
@@ -59,7 +62,7 @@ function AIContextSurface({
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
 
-  const hasContent = Boolean(explanation || (sources && sources.length > 0) || model || generatedAt);
+  const hasContent = Boolean(explanation || (sources && sources.length > 0) || model || generatedAt || children);
   if (!hasContent) return null;
 
   return (
@@ -100,6 +103,7 @@ function AIContextSurface({
       >
         <div className="min-h-0">
           <div className="flex flex-col gap-2 rounded-md border bg-muted p-3 text-sm">
+            {children}
             {explanation ? <p className="text-foreground">{explanation}</p> : null}
 
             {sources && sources.length > 0 ? (

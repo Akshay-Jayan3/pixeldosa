@@ -1,6 +1,6 @@
 ---
 title: Agent Plan
-description: The agent's plan laid out for agreement before anything runs — reorder, remove, or add a step, then run it as edited.
+description: The agent's plan laid out for agreement before anything runs — click to rename, drag to reorder, remove or add a step, then run it as edited.
 ---
 
 ## Usage
@@ -31,12 +31,14 @@ agreed to rather than a separate progress bar.
 
 ## Features
 
-- **Reorder, remove, add.** Explicit up and down buttons rather than drag, so it works
-  the same by keyboard, touch and mouse. Every edit is announced.
+- **Click to rename, drag to reorder, remove or add.** The drag grip sits beside the step
+  number; the grip and Delete appear on hover or keyboard focus, and remain visible on
+  touch-only devices. Keyboard users can focus the grip and press Alt+Up/Down. Every edit
+  is announced.
 - **Removal is reversible.** A removed step stays in place, struck through, with Undo —
   never silently deleted.
-- **You know where it will pause.** Steps with external effects are labelled "Asks for
-  approval", and the header counts them.
+- **Tool calls stay visible.** Optional `toolCall` names appear at the right edge of each
+  step. Steps with external effects retain their "Asks for approval" badge and are counted.
 - **Edits are visible.** "Run edited plan" once anything changed; steps you added are
   marked "Added by you".
 - **Holds still** — it's your turn.
@@ -83,7 +85,7 @@ quiet, `running` marks the current one, `waiting` means it needs you, and `done`
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `steps` | `{ id, title, detail?, needsApproval?, status?, note? }[]` | Required. The proposed plan, in order. A `status` on any step switches the component to its running view. |
+| `steps` | `{ id, title, detail?, toolCall?, needsApproval?, status?, note? }[]` | Required. The proposed plan, in order. A `status` on any step switches the component to its running view. |
 | `onRun` | `(steps) => void` | Required. Receives the plan as edited. |
 | `onCancel` | `() => void` | |
 | `title` | `string` | Defaults to `"Proposed plan"`. |
@@ -97,9 +99,9 @@ quiet, `running` marks the current one, `waiting` means it needs you, and `done`
 
 - An ordered list inside a labelled `<section>`.
 - Each step's controls are a labelled group; every icon button names the step it acts on
-  ("Move 'Check billing contacts' up").
-- Moves, removals and additions are announced — including the new position, counting only
-  steps that remain.
+  ("Drag to reorder 'Check billing contacts'").
+- Renames, moves, removals and additions are announced. Dragging can be replaced with
+  Alt+Up/Down on a focused handle.
 - While running, each step is announced once as it finishes, fails, is skipped or starts
   waiting on you. A status that hasn't changed never speaks again. The current step carries
   `aria-current="step"`, and every state is in words, not colour alone.

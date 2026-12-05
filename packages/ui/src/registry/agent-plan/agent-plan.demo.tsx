@@ -5,11 +5,11 @@ import * as React from "react";
 import { AgentPlan, type PlanStep, type PlanStepStatus } from "@/registry/agent-plan/agent-plan";
 
 const STEPS: PlanStep[] = [
-  { id: "1", title: "Pull the 5 flagged invoices from Q3 Revenue Final.xlsx" },
-  { id: "2", title: "Match them against the 14 August import batch", detail: "Reads ledger/august-import.json" },
-  { id: "3", title: "Check billing contacts for duplicates" },
-  { id: "4", title: "Draft a summary of the root cause" },
-  { id: "5", title: "Email the summary to finance@acme.com", needsApproval: true },
+  { id: "1", title: "Reproduce the blocked redirect", detail: "Run checkout in Safari against staging", toolCall: "run_browser" },
+  { id: "2", title: "Relax the CSP on /checkout", detail: "Allow the payment provider frame and redirect", toolCall: "edit_file" },
+  { id: "3", title: "Run the payment test suite", detail: "Unit and end-to-end, Safari and Chrome", toolCall: "run_tests" },
+  { id: "4", title: "Deploy to production", detail: "Roll out behind the checkout flag", toolCall: "create_deploy", needsApproval: true },
+  { id: "5", title: "Post the summary in #growth", detail: "What broke, what changed, what to watch", toolCall: "post_to_slack" },
 ];
 
 /** What the caller's run would report at each step, including one that fails. */

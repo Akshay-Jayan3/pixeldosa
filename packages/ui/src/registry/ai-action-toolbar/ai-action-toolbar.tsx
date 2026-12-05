@@ -56,6 +56,7 @@ const actionVariants = cva(
       size: {
         sm: "px-2 py-0.5 text-xs",
         default: "px-2.5 py-1 text-xs",
+        lg: "px-4 py-2 text-sm",
       },
     },
     defaultVariants: { intent: "secondary", size: "default" },

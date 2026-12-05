@@ -117,7 +117,9 @@ label and stays focusable.
 
 ### Sizes
 
-`sm` is for dense contexts — a per-row toolbar in a table, for instance.
+`sm` is for dense contexts — a per-row toolbar in a table, for instance. `lg` is for
+prominent decision footers such as approval gates. The default size fits most result
+actions.
 
 <PreviewStack>
   <ActionToolbarSpecimen
@@ -182,7 +184,7 @@ focus between the other two.
 | `onAction` | `(actionId: string) => void` | — | Required. Fires with the activated action's `id`. |
 | `message` | `React.ReactNode` | — | Leading status text, shown before the actions. |
 | `label` | `string` | `"Result actions"` | Accessible name for the toolbar. Make it distinct when several appear on one page. |
-| `size` | `"sm" \| "default"` | `"default"` | |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | `lg` uses a larger decision control for prominent confirmation footers. |
 
 `AIAction` is `{ id: string; label: string; icon?: React.ReactNode; intent?: "primary" |
 "secondary" | "quiet"; disabled?: boolean; busy?: boolean }`.

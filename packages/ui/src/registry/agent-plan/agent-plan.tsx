@@ -18,6 +18,8 @@ export type PlanStep = {
   detail?: string;
   /** The step has an external effect and will stop for approval when it runs. */
   needsApproval?: boolean;
+  /** Optional tool name displayed at the end of a proposed step. */
+  toolCall?: string;
   status?: PlanStepStatus;
   /** What happened, for a step that's running, waiting, failed or skipped. */
   note?: string;
@@ -113,11 +115,13 @@ function IconButton({
   label,
   disabled,
   onClick,
+  className,
   children,
 }: {
   label: string;
   disabled?: boolean;
   onClick: () => void;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -129,7 +133,7 @@ function IconButton({
       onClick={onClick}
       // 32px visible, 44px tall hit area. Expanded vertically only: these sit side by side,
       // and overlapping hit areas horizontally would turn a near-miss into the wrong action.
-      className="relative inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-30"
+      className={cn("relative inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-30", className)}
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-4">
         {children}
@@ -166,6 +170,10 @@ function AgentPlan({
   const Heading = `h${headingLevel}` as "h3";
   const [rows, setRows] = React.useState<Row[]>(steps);
   const [draft, setDraft] = React.useState("");
+  const [editingId, setEditingId] = React.useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = React.useState("");
+  const [draggingId, setDraggingId] = React.useState<string | null>(null);
+  const pointerDrag = React.useRef<{ sourceId: string; targetId: string; pointerId: number } | null>(null);
   const [announcement, setAnnouncement] = React.useState("");
   const headingId = React.useId();
   const addId = React.useId();
@@ -210,7 +218,11 @@ function AgentPlan({
   const approvals = active.filter((row) => row.needsApproval).length;
   const edited =
     rows.some((row) => row.removed || row.addedByUser) ||
-    active.map((row) => row.id).join() !== steps.map((step) => step.id).join();
+    active.map((row) => row.id).join() !== steps.map((step) => step.id).join() ||
+    rows.some((row) => {
+      const original = steps.find((step) => step.id === row.id);
+      return original && (row.title !== original.title || row.detail !== original.detail || row.needsApproval !== original.needsApproval);
+    });
 
   const move = (index: number, direction: -1 | 1) => {
     const target = index + direction;
@@ -221,6 +233,28 @@ function AgentPlan({
     // Announce the position a sighted user sees, which skips removed steps.
     const position = next.slice(0, target + 1).filter((row) => !row.removed).length;
     setAnnouncement(`Moved “${rows[index]!.title}” to step ${position}.`);
+  };
+
+  const reorder = (sourceId: string, targetId: string) => {
+    if (sourceId === targetId) return;
+    const source = rows.findIndex((row) => row.id === sourceId);
+    const target = rows.findIndex((row) => row.id === targetId);
+    if (source < 0 || target < 0) return;
+    const next = [...rows];
+    const [item] = next.splice(source, 1);
+    next.splice(target, 0, item!);
+    setRows(next);
+    const position = next.findIndex((row) => row.id === sourceId) + 1;
+    setAnnouncement(`Moved “${item!.title}” to step ${position}.`);
+  };
+
+  const saveTitle = (id: string) => {
+    const value = editingTitle.trim();
+    if (value) {
+      setRows((previous) => previous.map((row) => row.id === id ? { ...row, title: value } : row));
+      setAnnouncement(`Updated step to “${value}”.`);
+    }
+    setEditingId(null);
   };
 
   const setRemoved = (id: string, removed: boolean) => {
@@ -245,7 +279,18 @@ function AgentPlan({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("flex flex-col rounded-lg border bg-card", className)}
+      className={cn("flex flex-col rounded-lg border bg-card shadow-sm", className)}
+      onKeyDown={(event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !running && active.length > 0) {
+          event.preventDefault();
+          onRun(active.map((row) => {
+            const step: Row = { ...row };
+            delete step.removed;
+            delete step.addedByUser;
+            return step;
+          }));
+        }
+      }}
       {...props}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b p-4">
@@ -292,37 +337,115 @@ function AgentPlan({
           return (
             <li
               key={row.id}
+              data-agent-plan-step={row.id}
               aria-current={isCurrent ? "step" : undefined}
+              onDragOver={(event) => { if (!running && draggingId) event.preventDefault(); }}
+              onDrop={(event) => {
+                event.preventDefault();
+                reorder(event.dataTransfer.getData("text/plain") || draggingId || "", row.id);
+                setDraggingId(null);
+              }}
+              onDragEnd={() => setDraggingId(null)}
               className={cn(
-                "flex items-start gap-3 border-b px-4 py-3 last:border-b-0",
-                isCurrent && (status === "waiting" ? "bg-agent-waiting-soft" : "bg-agent-working-soft")
+                "group flex items-start gap-3 border-b px-4 py-3 last:border-b-0 hover:bg-accent",
+                isCurrent && (status === "waiting" ? "bg-agent-waiting-soft" : "bg-agent-working-soft"),
+                draggingId === row.id && "opacity-50"
               )}
             >
               {running ? (
                 <StepMark status={status} number={visibleNumber} />
               ) : (
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "mt-0.5 w-5 shrink-0 text-right text-xs text-muted-foreground tabular-nums",
-                    row.removed && "invisible"
-                  )}
-                >
-                  {visibleNumber}
-                </span>
+                <div className="flex w-[3.25rem] shrink-0 items-start gap-1">
+                  {!row.removed ? (
+                    <button
+                      type="button"
+                      draggable
+                      aria-label={`Drag to reorder “${row.title}”. Use Alt and arrow keys to move.`}
+                      title="Drag to reorder"
+                      onDragStart={(event) => {
+                        setDraggingId(row.id);
+                        event.dataTransfer.effectAllowed = "move";
+                        event.dataTransfer.setData("text/plain", row.id);
+                      }}
+                      onPointerDown={(event) => {
+                        if (event.pointerType !== "touch") return;
+                        event.preventDefault();
+                        event.currentTarget.setPointerCapture(event.pointerId);
+                        pointerDrag.current = { sourceId: row.id, targetId: row.id, pointerId: event.pointerId };
+                        setDraggingId(row.id);
+                      }}
+                      onPointerMove={(event) => {
+                        const drag = pointerDrag.current;
+                        if (!drag || drag.pointerId !== event.pointerId) return;
+                        const target = document.elementFromPoint(event.clientX, event.clientY)
+                          ?.closest<HTMLElement>("[data-agent-plan-step]")
+                          ?.dataset.agentPlanStep;
+                        if (target) drag.targetId = target;
+                      }}
+                      onPointerUp={(event) => {
+                        const drag = pointerDrag.current;
+                        if (!drag || drag.pointerId !== event.pointerId) return;
+                        reorder(drag.sourceId, drag.targetId);
+                        pointerDrag.current = null;
+                        setDraggingId(null);
+                      }}
+                      onPointerCancel={() => {
+                        pointerDrag.current = null;
+                        setDraggingId(null);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+                          event.preventDefault();
+                          const direction = event.key === "ArrowUp" ? -1 : 1;
+                          const target = index + direction;
+                          if (target >= 0 && target < rows.length) move(index, direction);
+                        }
+                      }}
+                      className="relative order-2 inline-flex size-8 shrink-0 touch-none items-center justify-center rounded-md text-muted-foreground opacity-100 outline-none transition-[opacity,background-color,color] duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] cursor-grab active:cursor-grabbing motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/40 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100"
+                    >
+                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="size-4">
+                        <circle cx="5" cy="4" r="1.2" /><circle cx="11" cy="4" r="1.2" />
+                        <circle cx="5" cy="8" r="1.2" /><circle cx="11" cy="8" r="1.2" />
+                        <circle cx="5" cy="12" r="1.2" /><circle cx="11" cy="12" r="1.2" />
+                      </svg>
+                    </button>
+                  ) : null}
+                  <span
+                    aria-hidden="true"
+                    className={cn("order-1 mt-1 w-4 text-right text-xs text-muted-foreground tabular-nums", row.removed && "invisible")}
+                  >
+                    {visibleNumber}
+                  </span>
+                </div>
               )}
 
               <div className={cn("flex min-w-0 flex-1 flex-col gap-0.5", row.removed && "opacity-55")}>
-                <p
+                {editingId === row.id && !running ? (
+                  <input
+                    autoFocus
+                    aria-label={`Edit step ${visibleNumber}`}
+                    value={editingTitle}
+                    onChange={(event) => setEditingTitle(event.target.value)}
+                    onBlur={() => saveTitle(row.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") { event.preventDefault(); saveTitle(row.id); }
+                      if (event.key === "Escape") setEditingId(null);
+                    }}
+                    className="h-7 min-w-0 rounded-sm border border-input bg-background px-1.5 text-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                  />
+                ) : <button
+                  type="button"
+                  disabled={running || row.removed}
+                  onClick={() => { setEditingTitle(row.title); setEditingId(row.id); }}
                   className={cn(
-                    "text-sm text-foreground text-pretty",
+                    "w-fit text-left text-sm text-foreground text-pretty outline-none focus-visible:underline focus-visible:ring-[3px] focus-visible:ring-ring/40",
                     row.removed && "line-through decoration-muted-foreground/60"
                   )}
                 >
                   {row.title}
                   {row.removed ? <span className="sr-only"> (removed)</span> : null}
-                </p>
-                {row.detail && !row.removed && (!running || isCurrent) ? (
+                </button>}
+                {row.detail && !row.removed ? (
                   <p className="text-xs text-muted-foreground text-pretty">{row.detail}</p>
                 ) : null}
                 {running ? (
@@ -339,7 +462,7 @@ function AgentPlan({
                     {row.note ? <span className="text-pretty">{row.note}</span> : null}
                   </p>
                 ) : null}
-                {!running && !row.removed && (row.needsApproval || row.addedByUser) ? (
+                {!row.removed && (row.needsApproval || row.addedByUser) ? (
                   <p className="flex flex-wrap gap-2 pt-0.5">
                     {row.needsApproval ? (
                       <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
@@ -356,15 +479,18 @@ function AgentPlan({
               </div>
 
               {running ? (
-                status === "failed" && onRetryStep ? (
-                  <AIActionToolbar
-                    size="sm"
-                    label={`Retry ${row.title}`}
-                    actions={[{ id: "retry", label: "Retry", intent: "secondary" }]}
-                    onAction={() => onRetryStep(row.id)}
-                    className="shrink-0"
-                  />
-                ) : null
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {row.toolCall ? <code className="max-w-28 truncate pr-1 font-mono text-xs text-muted-foreground">{row.toolCall}</code> : null}
+                  {status === "failed" && onRetryStep ? (
+                    <AIActionToolbar
+                      size="sm"
+                      label={`Retry ${row.title}`}
+                      actions={[{ id: "retry", label: "Retry", intent: "secondary" }]}
+                      onAction={() => onRetryStep(row.id)}
+                      className="shrink-0"
+                    />
+                  ) : null}
+                </div>
               ) : row.removed ? (
                 <AIActionToolbar
                   size="sm"
@@ -375,17 +501,12 @@ function AgentPlan({
                 />
               ) : (
                 <div role="group" aria-label={`Edit step: ${row.title}`} className="flex shrink-0 items-center gap-1.5">
-                  <IconButton label={`Move “${row.title}” up`} disabled={index === 0} onClick={() => move(index, -1)}>
-                    <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </IconButton>
+                  {row.toolCall ? <code className="max-w-28 truncate pr-1 font-mono text-xs text-muted-foreground">{row.toolCall}</code> : null}
                   <IconButton
-                    label={`Move “${row.title}” down`}
-                    disabled={index === rows.length - 1}
-                    onClick={() => move(index, 1)}
+                    label={`Remove “${row.title}”`}
+                    onClick={() => setRemoved(row.id, true)}
+                    className="opacity-100 transition-[opacity,background-color,color] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100"
                   >
-                    <path d="M12 5v14m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </IconButton>
-                  <IconButton label={`Remove “${row.title}”`} onClick={() => setRemoved(row.id, true)}>
                     <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   </IconButton>
                 </div>
@@ -443,33 +564,24 @@ function AgentPlan({
           ) : null}
         </footer>
       ) : (
-      <footer className="border-t p-4">
-        <AIActionToolbar
-          label="Run plan"
-          actions={[
-            {
-              id: "run",
-              label: edited ? "Run edited plan" : "Run plan",
-              intent: "primary",
-              disabled: active.length === 0,
-            },
-            ...(onCancel ? [{ id: "cancel", label: "Cancel", intent: "quiet" as const }] : []),
-          ]}
-          onAction={(id) => {
-            if (id === "run") {
-              // The caller gets the plan, not this component's bookkeeping.
-              onRun(
-                active.map((row) => {
-                  const step: Row = { ...row };
-                  delete step.removed;
-                  delete step.addedByUser;
-                  return step;
-                })
-              );
-            }
-            if (id === "cancel") onCancel?.();
-          }}
-        />
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t p-4">
+        <span className="hidden text-xs text-muted-foreground sm:inline">Click a step to rename, drag to reorder</span>
+        <div className="ml-auto flex items-center gap-2">
+          {onCancel ? <button type="button" onClick={onCancel} className="rounded-full bg-muted px-4 py-2 text-sm font-medium text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40">Cancel</button> : null}
+          <button
+            type="button"
+            disabled={active.length === 0}
+            onClick={() => onRun(active.map((row) => {
+              const step: Row = { ...row };
+              delete step.removed;
+              delete step.addedByUser;
+              return step;
+            }))}
+            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
+          >
+            {edited ? "Run edited plan" : "Run plan"}<kbd className="ml-2 hidden rounded bg-primary-foreground/20 px-1.5 py-0.5 text-[10px] font-medium sm:inline">Ctrl ↵</kbd>
+          </button>
+        </div>
       </footer>
       )}
 

@@ -1,6 +1,6 @@
 ---
 title: AI Approval Gate
-description: A checkpoint before a consequential agent action — what will happen, how much it touches, whether it can be undone, and three ways to answer.
+description: A review surface for a consequential agent action — identify the proposer, inspect the exact payload and scope, then approve, reject, or request a change.
 ---
 
 ## Usage
@@ -11,7 +11,13 @@ description: A checkpoint before a consequential agent action — what will happ
 import { AIApprovalGate } from "@/components/ui/ai-approval-gate";
 
 <AIApprovalGate
-  action="Send the Q3 reconciliation summary to 243 contacts"
+  actor="Growth agent"
+  actionType="Message"
+  timestamp="just now"
+  action="Email 1,284 trial users"
+  summary="Sends to customers outside the team"
+  previewLabel="Message"
+  preview={<EmailDraft subject="New plans, same price for you" body={draft} />}
   risk="high"
   reversible={false}
   impact={[
@@ -23,6 +29,7 @@ import { AIApprovalGate } from "@/components/ui/ai-approval-gate";
   onApprove={() => resume("approve")}
   onReject={() => resume("reject")}
   onEdit={() => openDraft()}
+  editLabel="Edit"
 />
 ```
 
@@ -39,8 +46,16 @@ worthless if the user can't evaluate what they're approving.
 - **The impact list is the scope.** An approval without one is a yes/no question with
   the information removed. "243 recipients" is what makes it reviewable, in tabular
   figures so numbers align.
-- **High risk changes the Approve button**, not just a badge. A dangerous action must
-  never look identical to a harmless confirmation.
+- **Show the exact payload.** `preview` is where an email, file diff, or other domain
+  specific proposal is rendered. Keep it reviewable in the card before the user decides.
+- **Blocking and risk are separate.** Every pending approval is labelled `Blocking`;
+  `risk` adds a distinct Low, Medium, or High risk label. Neither substitutes for the
+  actual scope or consequences.
+- **The footer separates correction from decision.** Edit or Ask for changes sits apart
+  from Reject and Approve. Set `editLabel` to match the correction flow you support.
+- **Tie the decision to the reviewed payload.** If content changes after this card is
+  shown, the caller must invalidate the old approval and ask again. This presentational
+  component does not enforce that execution rule.
 - **Composes the trust primitives** rather than re-deriving them — Confidence Meter,
   AI Context Surface, and AI Action Toolbar. The decision strip inherits real ARIA
   toolbar semantics, roving tabindex, and busy handling for free.
@@ -51,8 +66,8 @@ worthless if the user can't evaluate what they're approving.
 
 ### High risk, irreversible
 
-Approve carries the destructive treatment. The border shifts. The consequence is
-stated without hedging.
+The blocking state and risk label have separate jobs. The card shows the exact deletion
+scope and irreversibility; the caller still enforces the policy before execution.
 
 <PreviewStack>
   <AIApprovalGate
@@ -92,7 +107,7 @@ The default weight. Undo exists, so the surface doesn't shout.
   />
 </PreviewStack>
 
-### With reasoning
+### With full context
 
 Composed `AI Context Surface` — collapsed by default, because provenance should be
 available rather than forced into view.
@@ -151,14 +166,21 @@ Reflecting a request in flight — `busy` is caller-owned, as everywhere else he
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `action` | `string` | — | Required. The consequence, not the tool call. |
+| `actor` | `string` | — | Proposer name; also supplies the compact avatar initials. |
+| `actionType` | `string` | — | Kind of change, such as `Message` or `File change`. |
+| `timestamp` | `string` | — | Caller-formatted event time. |
+| `summary` | `string` | — | One line of scope or consequence context. |
+| `preview` | `ReactNode` | — | Exact payload or change under review. |
+| `previewLabel` | `string` | — | Optional label above the preview. |
 | `reversible` | `boolean` | — | Required. Rendered as a plain statement. |
-| `risk` | `"low" \| "medium" \| "high"` | `"medium"` | `high` makes Approve destructive. |
+| `risk` | `"low" \| "medium" \| "high"` | `"medium"` | Separate risk label; all pending gates show `Blocking`. |
 | `impact` | `{ label, value }[]` | — | The blast radius as countable facts. |
 | `confidence` | `"low" \| "medium" \| "high"` | — | Composed Confidence Meter. |
 | `provenance` | `string` | — | Source caption beside the confidence. |
 | `explanation`, `sources` | — | — | Composed AI Context Surface. |
 | `onApprove` / `onReject` | `() => void` | — | Required. |
 | `onEdit` | `() => void` | — | Only when the payload is genuinely editable. |
+| `editLabel` | `string` | `"Edit"` | Correction action label, e.g. `"Ask for changes"`. |
 | `busy` | `"approve" \| "reject" \| null` | — | Caller-owned in-flight state. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Heading level, so the component fits your page's outline. |
 
@@ -171,7 +193,7 @@ Reflecting a request in flight — `busy` is caller-owned, as everywhere else he
   layout.
 - Risk is carried by a text label as well as colour; irreversibility is a sentence, not
   an icon alone.
-- "Waiting for your approval" is announced through an `aria-live` region.
+- "Blocking" is announced through an `aria-live` region, while risk and irreversibility are also stated in text.
 
 ## When not to use
 
@@ -179,3 +201,4 @@ Disambiguating between options the agent can't choose between is `Agent Ask` —
 "which did you mean?", where this is "may I do this?". Reviewing a text rewrite hunk by
 hunk is `Diff Accept`. And don't gate low-risk reversible actions; friction where it
 isn't warranted trains people to approve without reading.
+
