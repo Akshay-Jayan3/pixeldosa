@@ -37,7 +37,7 @@ const actionVariants = cva(
     // touch-target rule. Vertical only — the toolbar is a single row, so horizontal
     // expansion would erode the 6px gap between adjacent actions and invite mis-taps.
     "after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']",
-    "transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)]",
+    "transition-[color,background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)]",
     "motion-reduce:transition-none",
     "focus-visible:ring-[3px] focus-visible:ring-ring/40",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -46,12 +46,13 @@ const actionVariants = cva(
   {
     variants: {
       intent: {
-        primary: "rounded-md bg-primary text-primary-foreground hover:bg-primary/90",
+        primary:
+          "rounded-md border border-foreground/40 bg-primary text-primary-foreground shadow-[0_2px_0_0_var(--border)] transition-transform active:translate-y-px active:shadow-none hover:bg-primary/90",
         secondary:
-          "rounded-md border border-input text-foreground hover:bg-accent hover:text-accent-foreground",
+          "rounded-md border border-foreground/30 bg-card text-foreground shadow-[0_2px_0_0_var(--border)] transition-transform active:translate-y-px active:shadow-none hover:bg-accent hover:text-accent-foreground",
         quiet: "rounded-md text-foreground underline-offset-2 hover:underline",
         destructive:
-          "rounded-md bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "rounded-md border border-destructive/60 bg-destructive text-destructive-foreground shadow-[0_2px_0_0_var(--border)] transition-transform active:translate-y-px active:shadow-none hover:bg-destructive/90",
       },
       size: {
         sm: "px-2 py-0.5 text-xs",
@@ -145,6 +146,7 @@ function AIActionToolbar({
 
   return (
     <div
+      data-slot="ai-action-toolbar"
       className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", className)}
       {...props}
     >

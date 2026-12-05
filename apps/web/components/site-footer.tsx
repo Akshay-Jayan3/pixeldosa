@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { AgentFigure } from "@pixeldosa/ui";
+import { PixelBot } from "@pixeldosa/ui";
 
 import { CHANGELOG } from "@/lib/changelog";
 import { PORTFOLIO_URL, WORK_EMAIL_URL } from "@/lib/links";
@@ -71,8 +71,8 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <div className="flex min-w-0 flex-col gap-4">
-            <div className="flex items-center gap-2 font-semibold tracking-tight">
-              <AgentFigure variant="mark" size="md" pose="idle" hideLabel aria-hidden="true" still />
+            <div className="flex items-center gap-2 font-display font-bold tracking-tight">
+              <PixelBot variant="mark" size="sm" state="idle" hideLabel still />
               PixelDosa UI
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground text-pretty">
@@ -87,8 +87,9 @@ export function SiteFooter() {
           >
             <Column title="Browse">
               <FooterLink href="/docs/components">Components & blocks</FooterLink>
+              <FooterLink href="/docs/tokens">Design tokens</FooterLink>
+              <FooterLink href="/labs">Machine labs</FooterLink>
               <FooterLink href="/changelog">Changelog</FooterLink>
-              <FooterLink href="/docs/ai">AI patterns</FooterLink>
             </Column>
 
             <Column title="For agents">

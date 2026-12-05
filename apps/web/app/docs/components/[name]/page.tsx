@@ -9,7 +9,6 @@ import { Button } from "@pixeldosa/ui";
 import { CodeBlock } from "@/components/code-block";
 import { CopyMarkdownButton } from "@/components/copy-markdown-button";
 import { ExamplePreview } from "@/components/example-preview";
-import { TableOfContents } from "@/components/table-of-contents";
 import { demoExamples } from "@/components/registry-demos";
 import { buildComponentMarkdown, getComponentDoc } from "@/lib/docs";
 import {
@@ -24,7 +23,6 @@ import {
   PRO_REGISTRY_CONFIG,
   type RegistryItem,
 } from "@/lib/registry";
-import { extractHeadings, type TocHeading } from "@/lib/toc";
 import { mdxComponents } from "@/components/mdx-components";
 import { SketchRule } from "@/components/sketch";
 
@@ -89,35 +87,33 @@ export default async function ComponentDocPage({ params }: Params) {
   const examples = demoExamples[name] ?? [];
   const exampleExtras = [...new Set(examples.flatMap((example) => getExampleExtras(name, example.slug)))].sort();
 
-  const headings: TocHeading[] = [
-    { id: "installation", text: "Installation", level: 2 },
-    ...(doc ? extractHeadings(doc.body) : []),
-    ...(item.meta?.engineeringNotes
-      ? [{ id: "engineering-notes", text: "Engineering Notes", level: 2 as const }]
-      : []),
-    ...(item.meta?.motionNotes ? [{ id: "motion-notes", text: "Motion Notes", level: 2 as const }] : []),
-  ];
-
   return (
-    <div className="mx-auto flex max-w-6xl gap-10">
-      <div className="min-w-0 flex-1">
+    <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-x-8 gap-y-8 xl:grid-cols-[minmax(0,1fr)_minmax(360px,42%)]">
+      <div className="min-w-0">
         <div className="flex items-center justify-between gap-4">
-          <Button asChild variant="ghost" size="sm" className="-ml-2">
-            <Link href="/docs/components">Components</Link>
-          </Button>
-          <div className="flex items-center gap-1">
-            <NavArrow item={prev} direction="left" />
-            <NavArrow item={next} direction="right" />
+          <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <Link href="/docs/components" className="hover:text-foreground">
+              &gt; Components
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-foreground">{item.title}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="rounded-sm border border-[var(--agent-done)]/50 bg-[var(--agent-done-soft)] px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-[var(--agent-done)]">
+              Stable
+            </span>
+            <span className="rounded-sm border bg-card px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground">
+              v0.1.0
+            </span>
+            <div className="flex items-center gap-1">
+              <NavArrow item={prev} direction="left" />
+              <NavArrow item={next} direction="right" />
+            </div>
           </div>
         </div>
 
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           {item.title}
-          {isPro(item) ? (
-            <span className="ml-3 inline-block rounded-sm border px-1.5 align-middle text-xs font-medium uppercase leading-5 tracking-wide text-muted-foreground">
-              Pro
-            </span>
-          ) : null}
         </h1>
         <SketchRule className="mt-2" />
         <p className="mt-3 max-w-xl text-muted-foreground text-pretty">
@@ -128,9 +124,14 @@ export default async function ComponentDocPage({ params }: Params) {
           <CopyMarkdownButton markdown={markdown} />
         </div>
 
-        {/* 1. Examples — inline Preview/Code tabs, no click-through to a second page */}
+      </div>
+
+      <aside
+        aria-label="Component preview and code"
+        className="min-w-0 xl:sticky xl:top-3 xl:row-span-2 xl:h-[calc(100dvh-7rem)] xl:min-h-0 xl:overflow-y-auto"
+      >
         {examples.length > 0 ? (
-          <section className="mt-8 grid grid-cols-1 gap-6">
+          <div className="flex flex-col gap-4">
             {examples.map((example) => {
               const Render = example.render;
               return (
@@ -139,13 +140,26 @@ export default async function ComponentDocPage({ params }: Params) {
                   title={examples.length > 1 ? example.title : null}
                   preview={<Render />}
                   source={getExampleSource(name, example.slug)}
+                  fillHeight={examples.length === 1}
                 />
               );
             })}
-          </section>
-        ) : null}
+          </div>
+        ) : (
+          <ExamplePreview
+            title={null}
+            preview={(
+              <p className="max-w-xs text-center text-sm text-muted-foreground">
+                This component does not have a live example yet.
+              </p>
+            )}
+            source={null}
+            fillHeight
+          />
+        )}
+      </aside>
 
-        <article className="mt-10 max-w-3xl">
+        <article className="mt-0 min-w-0 max-w-3xl xl:row-start-2">
           {/* 2. Install */}
           <section>
             <h2 id="installation" className="scroll-mt-20 text-xl font-medium tracking-tight">
@@ -226,13 +240,6 @@ export default async function ComponentDocPage({ params }: Params) {
             </section>
           ) : null}
         </article>
-      </div>
-
-      <aside className="hidden w-48 shrink-0 xl:block">
-        <div className="sticky top-14 max-h-[calc(100svh-3.5rem)] overflow-y-auto py-10">
-          <TableOfContents headings={headings} />
-        </div>
-      </aside>
     </div>
   );
 }

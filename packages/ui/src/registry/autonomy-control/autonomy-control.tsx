@@ -82,7 +82,11 @@ function AutonomyControl({
   const unaskedCount = actions.filter((action) => !pinned.has(action.id) && !asksFirst(level, action.risk)).length;
 
   return (
-    <div className={cn("flex flex-col gap-4", className)} {...props}>
+    <div
+      data-slot="autonomy-control"
+      className={cn("flex flex-col gap-4", className)}
+      {...props}
+    >
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium text-foreground">{label}</legend>
         {LEVELS.map((option) => {
@@ -92,7 +96,9 @@ function AutonomyControl({
               key={option.value}
               className={cn(
                 "relative flex cursor-pointer items-start gap-3 rounded-md border px-3 py-2.5 transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] motion-reduce:transition-none has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/40",
-                checked ? "border-foreground/40 bg-accent/60" : "hover:bg-accent/40"
+                checked
+                  ? "border-foreground/50 bg-accent/60 shadow-[0_2px_0_0_var(--border)]"
+                  : "hover:bg-accent/40"
               )}
             >
               <input

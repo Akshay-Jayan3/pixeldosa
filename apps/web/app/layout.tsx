@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 
-import { SiteHeader } from "@/components/site-header";
+import { MachineProvider } from "@/components/machine/machine-provider";
+import { PixelDosaMachine } from "@/components/machine/pixeldosa-machine";
+import { SoundProvider } from "@/components/machine/sound-provider";
 
 import "@fontsource-variable/space-grotesk";
-import "@fontsource/kalam/400.css";
-import "@fontsource/kalam/700.css";
+import "@fontsource/pixelify-sans/400.css";
+import "@fontsource/pixelify-sans/600.css";
+import "@fontsource/pixelify-sans/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
 
 const siteUrl = "https://pixeldosa.akshayjayan.com";
@@ -92,13 +98,13 @@ export const metadata: Metadata = {
 
 /**
  * Applied before first paint so the correct theme is already on <html>.
- * Dark is the default identity. An explicit stored light preference
- * overrides it.
+ * Classic Macintosh Paper OS is the default identity; an explicit stored
+ * dark preference activates Phosphor CRT mode.
  */
 const themeScript = `
 try {
   var stored = localStorage.getItem('pd-theme');
-  var dark = stored !== 'light';
+  var dark = stored === 'dark';
   document.documentElement.classList.toggle('dark', dark);
 } catch (e) {}
 `;
@@ -141,8 +147,11 @@ export default function RootLayout({
       </head>
 
       <body className="min-h-svh font-sans antialiased">
-        <SiteHeader />
-        {children}
+        <SoundProvider>
+          <MachineProvider>
+            <PixelDosaMachine>{children}</PixelDosaMachine>
+          </MachineProvider>
+        </SoundProvider>
         <Analytics />
       </body>
     </html>

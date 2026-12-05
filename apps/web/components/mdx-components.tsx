@@ -20,10 +20,8 @@ import { slugify } from "@/lib/toc";
  * plugin so that doc pages and the template-rendered sections (Installation,
  * Engineering Notes) share exactly one set of heading and text styles.
  *
- * h2/h3 stamp an `id={slugify(text)}` so the page's "On this page" TOC (built
- * server-side from the same raw markdown via `lib/toc.ts`) can link straight to
- * them — both sides must derive the id from text the same way, or the links go
- * to nothing.
+ * h2/h3 stamp an `id={slugify(text)}` so links to a section can deep-link to its
+ * heading with a stable, readable fragment id.
  */
 function textContent(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);

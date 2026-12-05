@@ -262,7 +262,11 @@ function AgentPresence({
   );
 
   return (
-    <div className={cn("flex items-center gap-2.5", className)} {...props}>
+    <div
+      data-slot="agent-presence"
+      className={cn("flex items-center gap-2.5", className)}
+      {...props}
+    >
       {indicator}
 
       {/* The text is the real signal; the indicator is supplementary and aria-hidden. */}

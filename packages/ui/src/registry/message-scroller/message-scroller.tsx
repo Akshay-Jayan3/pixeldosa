@@ -123,7 +123,7 @@ function MessageScroller({
   };
 
   return (
-    <div className={cn("relative flex min-h-0 flex-col", className)} {...props}>
+    <div data-slot="message-scroller" className={cn("relative flex min-h-0 flex-col", className)} {...props}>
       <div
         ref={scrollRef}
         role="region"
@@ -153,7 +153,7 @@ function MessageScroller({
                 if (el) el.scrollTop = el.scrollHeight;
               }, 700);
             }}
-            className="pointer-events-auto relative flex h-8 animate-[pd-fade-in_var(--pd-duration-fast)_var(--pd-ease-decelerate)_both] items-center gap-1.5 rounded-full border bg-popover px-3 text-xs font-medium text-popover-foreground shadow-md outline-none transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] motion-reduce:animate-none motion-reduce:transition-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40"
+            className="pointer-events-auto relative flex h-8 animate-[pd-fade-in_var(--pd-duration-fast)_var(--pd-ease-decelerate)_both] items-center gap-1.5 rounded-md border border-foreground/30 bg-popover px-3 text-xs font-medium text-popover-foreground shadow-[0_2px_0_0_var(--border)] outline-none transition-[background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] motion-reduce:animate-none motion-reduce:transition-none hover:bg-accent active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
               <path d="M8 3v10M4 9l4 4 4-4" />

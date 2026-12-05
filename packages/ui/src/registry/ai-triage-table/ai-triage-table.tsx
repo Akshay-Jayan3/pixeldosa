@@ -111,8 +111,13 @@ function AITriageTable({
 
   return (
     <section
+      data-slot="ai-triage-table"
       aria-labelledby={headingId}
-      className={cn("flex flex-col rounded-lg border bg-card", className)}
+      className={cn(
+        "flex flex-col rounded-lg border border-foreground/30 bg-card",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
       {...props}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b p-4">

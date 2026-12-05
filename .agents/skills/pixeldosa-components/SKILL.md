@@ -69,6 +69,7 @@ Engineer, Frontend Architect, OSS Maintainer, Developer Advocate, Motion Designe
 Researcher, and (only when the component is AI-surface-facing) AI Product Designer:
 
 1. **Research** — two tracks, both required.
+   *(Also verify against the locked retro-glyphy component guideline in `DESIGN.md` §5b before editing or evolving any component.)*
    - *Pattern research*: why developers reach for this pattern, how products like
      Linear, Vercel, Cursor, Framer, Notion, Perplexity, Stripe, GitHub, Raycast and Arc
      handle it, the accessibility guidance that applies, the mistakes teams commonly

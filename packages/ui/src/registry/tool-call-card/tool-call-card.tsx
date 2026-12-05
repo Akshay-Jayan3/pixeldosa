@@ -171,8 +171,9 @@ function ToolCallCard({
 
   return (
     <div
+      data-slot="tool-call-card"
       data-status={status}
-      className={cn("rounded-md border bg-card text-sm", problem && "border-destructive/40", className)}
+      className={cn("rounded-md border border-foreground/25 bg-card text-sm shadow-[0_2px_0_0_var(--border)]", problem && "border-destructive/40", className)}
       {...props}
     >
       {hasDetails ? (

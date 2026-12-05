@@ -1,0 +1,100 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "game-dialog",
+  "title": "Game Dialog",
+  "description": "Vintage operating-system and RPG-inspired confirmation and milestone panel with a crisp title bar, PixelBot companion, structured message body, and explicit primary/secondary actions. Supports classic OS window and warm quest-banner variants.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@pixeldosa/pixeldosa-theme",
+    "@pixeldosa/pixel-bot"
+  ],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/game-dialog/game-dialog.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { PixelBot, type PixelBotState } from \"@/components/ui/pixel-bot\";\nimport { cn } from \"@/lib/utils\";\n\nexport const gameDialogVariants = cva(\n  \"flex w-full flex-col overflow-hidden rounded-lg border border-foreground/80 bg-card text-card-foreground shadow-[0_3px_0_0_var(--border)]\",\n  {\n    variants: {\n      variant: {\n        os: \"\",\n        quest: \"bg-[var(--illustration-butter)]/35\",\n      },\n    },\n    defaultVariants: {\n      variant: \"os\",\n    },\n  }\n);\n\nexport interface GameDialogProps\n  extends React.ComponentPropsWithoutRef<\"section\">,\n    VariantProps<typeof gameDialogVariants> {\n  /** Window or dialog title shown in the retro title bar. */\n  title: string;\n  /** Main prompt or milestone message inside the dialog body. */\n  message: string;\n  /** Optional eyebrow or badge shown next to the title. */\n  badge?: string;\n  /** PixelBot state displayed alongside the message. */\n  botState?: PixelBotState;\n  /** Primary action button label. */\n  primaryLabel?: string;\n  /** Optional secondary action button label. */\n  secondaryLabel?: string;\n  /** Callback fired when the primary action is clicked. */\n  onPrimaryAction?: () => void;\n  /** Callback fired when the secondary action or close control is clicked. */\n  onSecondaryAction?: () => void;\n  /** Optional close button callback in the title bar. */\n  onClose?: () => void;\n}\n\n/**\n * Vintage OS / RPG-inspired milestone and confirmation panel. Combines a crisp\n * System-7-style title bar with an expressive PixelBot companion and clear\n * primary/secondary actions.\n */\nconst GameDialog = React.forwardRef<HTMLElement, GameDialogProps>(function GameDialog(\n  {\n    title,\n    message,\n    badge,\n    botState = \"completed\",\n    variant = \"os\",\n    primaryLabel = \"View Result\",\n    secondaryLabel,\n    onPrimaryAction,\n    onSecondaryAction,\n    onClose,\n    className,\n    children,\n    ...props\n  },\n  ref\n) {\n  return (\n    <section\n      ref={ref}\n      data-slot=\"game-dialog\"\n      data-variant={variant}\n      role=\"dialog\"\n      aria-label={title}\n      className={cn(gameDialogVariants({ variant }), className)}\n      {...props}\n    >\n      <header className=\"flex items-center justify-between gap-3 border-b border-foreground/25 bg-muted/70 px-3.5 py-2\">\n        <div className=\"flex min-w-0 items-center gap-2\">\n          <span\n            aria-hidden=\"true\"\n            className=\"size-2.5 shrink-0 rounded-[2px] border border-foreground/60 bg-[var(--highlight)]\"\n          />\n          <span className=\"truncate font-mono text-xs font-semibold uppercase tracking-wider text-foreground\">\n            {title}\n          </span>\n          {badge && (\n            <span className=\"rounded-sm border bg-background px-1.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground\">\n              {badge}\n            </span>\n          )}\n        </div>\n        {onClose && (\n          <button\n            type=\"button\"\n            onClick={onClose}\n            aria-label={`Close ${title}`}\n            className=\"flex size-6 items-center justify-center rounded-sm border bg-background font-mono text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n          >\n            ×\n          </button>\n        )}\n      </header>\n\n      <div className=\"flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between\">\n        <div className=\"flex items-start gap-3\">\n          <div className=\"shrink-0 rounded-md border bg-background p-2\">\n            <PixelBot state={botState} size=\"md\" hideLabel />\n          </div>\n          <div className=\"min-w-0\">\n            <p className=\"text-sm font-medium leading-relaxed text-foreground\">{message}</p>\n            {children && <div className=\"mt-2\">{children}</div>}\n          </div>\n        </div>\n\n        <div className=\"flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-stretch\">\n          <button\n            type=\"button\"\n            onClick={onPrimaryAction}\n            className=\"inline-flex h-9 items-center justify-center rounded-md border border-foreground bg-[var(--highlight)] px-4 text-xs font-semibold text-[var(--highlight-foreground)] shadow-[0_2px_0_0_var(--foreground)] transition-transform duration-[var(--pd-duration-instant)] hover:brightness-95 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n          >\n            {primaryLabel}\n          </button>\n          {secondaryLabel && (\n            <button\n              type=\"button\"\n              onClick={onSecondaryAction}\n              className=\"inline-flex h-9 items-center justify-center rounded-md border bg-background px-4 text-xs font-medium text-foreground transition-colors duration-[var(--pd-duration-instant)] hover:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n            >\n              {secondaryLabel}\n            </button>\n          )}\n        </div>\n      </div>\n    </section>\n  );\n});\n\nGameDialog.displayName = \"GameDialog\";\n\nexport { GameDialog };\n",
+      "type": "registry:ui",
+      "target": "components/ui/game-dialog.tsx"
+    }
+  ],
+  "meta": {
+    "engineeringNotes": "Implemented as a composable surface with a semantic `role=\"dialog\"` container and optional close/action callbacks so it works both inline inside dashboards and wrapped inside `OverlayContent` for modal flows.",
+    "motionNotes": "Button press feedback uses `--pd-duration-instant` for subtle mechanical depression; the dialog surface itself enters calmly without bounce or shake, and `PixelBot` holds still for user-turn handoffs.",
+    "schema": {
+      "component": "GameDialog",
+      "element": "section",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "GameDialog",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Window or dialog title shown in the retro title bar."
+          },
+          "message": {
+            "type": "string",
+            "description": "Main prompt or milestone message inside the dialog body."
+          },
+          "badge": {
+            "type": "string",
+            "description": "Optional eyebrow or badge shown next to the title."
+          },
+          "botState": {
+            "enum": [
+              "waiting",
+              "idle",
+              "thinking",
+              "working",
+              "blocked",
+              "wake",
+              "recovering",
+              "completed"
+            ],
+            "description": "PixelBot state displayed alongside the message."
+          },
+          "primaryLabel": {
+            "type": "string",
+            "description": "Primary action button label."
+          },
+          "secondaryLabel": {
+            "type": "string",
+            "description": "Optional secondary action button label."
+          }
+        },
+        "required": [
+          "title",
+          "message"
+        ]
+      },
+      "events": [
+        {
+          "name": "onPrimaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback fired when the primary action is clicked."
+        },
+        {
+          "name": "onSecondaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback fired when the secondary action or close control is clicked."
+        },
+        {
+          "name": "onClose",
+          "required": false,
+          "params": [],
+          "description": "Optional close button callback in the title bar."
+        }
+      ]
+    }
+  },
+  "docs": "Use for clear agent milestone handoffs or opt-in Game UI notifications. For modal focus-trapping overlays, pair inside `OverlayContent`.",
+  "categories": [
+    "overlays",
+    "ai-assisted",
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

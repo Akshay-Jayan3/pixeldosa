@@ -71,6 +71,10 @@ import ReasoningStreamDemo from "@pixeldosa/ui/registry/reasoning-stream/reasoni
 import SelectionActionsDemo from "@pixeldosa/ui/registry/selection-actions/selection-actions.demo";
 import SmartFieldDemo from "@pixeldosa/ui/registry/smart-field/smart-field.demo";
 import ThinkingExperienceDemo from "@pixeldosa/ui/registry/thinking-experience/thinking-experience.demo";
+import PixelBotDemo from "@pixeldosa/ui/registry/pixel-bot/pixel-bot.demo";
+import SteppedProgressDemo from "@pixeldosa/ui/registry/stepped-progress/stepped-progress.demo";
+import FailureRecoveryDemo from "@pixeldosa/ui/registry/failure-recovery/failure-recovery.demo";
+import GameDialogDemo from "@pixeldosa/ui/registry/game-dialog/game-dialog.demo";
 
 export type DemoExample = {
   slug: string;
@@ -645,6 +649,38 @@ export const demoExamples: Record<string, DemoExample[]> = {
       title: "Overview",
       description: "A full generate cycle — queued, measured progress, encode, then the artifact.",
       render: GenerationPlaceholderDemo,
+    },
+  ],
+  "pixel-bot": [
+    {
+      slug: "overview",
+      title: "Overview",
+      description: "All eight operational poses of PixelBot driven by real machine and agent states.",
+      render: PixelBotDemo,
+    },
+  ],
+  "stepped-progress": [
+    {
+      slug: "overview",
+      title: "Overview",
+      description: "Quantized segmented meter and checkpoint milestone trail.",
+      render: SteppedProgressDemo,
+    },
+  ],
+  "failure-recovery": [
+    {
+      slug: "overview",
+      title: "Overview",
+      description: "All five game-inspired failure patterns with preserved progress and recovery actions.",
+      render: FailureRecoveryDemo,
+    },
+  ],
+  "game-dialog": [
+    {
+      slug: "overview",
+      title: "Overview",
+      description: "Vintage OS window and quest banner variants with PixelBot.",
+      render: GameDialogDemo,
     },
   ],
 };

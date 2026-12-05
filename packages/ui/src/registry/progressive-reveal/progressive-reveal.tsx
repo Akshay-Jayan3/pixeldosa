@@ -33,6 +33,7 @@ function ProgressiveReveal<T>({
 }: ProgressiveRevealProps<T>) {
   return (
     <div
+      data-slot="progressive-reveal"
       className={cn(
         layout === "stack" ? "flex flex-col gap-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3",
         className

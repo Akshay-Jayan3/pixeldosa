@@ -11,7 +11,8 @@ export default function ButtonDemo() {
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button>Order dosa</Button>
+        <Button variant="hardware">Run Agent</Button>
+        <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="outline">Outline</Button>
         <Button variant="ghost">Ghost</Button>

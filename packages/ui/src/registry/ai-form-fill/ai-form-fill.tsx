@@ -75,7 +75,15 @@ function AIFormFill({
   ];
 
   return (
-    <div className={cn("flex flex-col gap-4", className)} {...props}>
+    <div
+      data-slot="ai-form-fill"
+      className={cn(
+        "flex flex-col gap-4 rounded-lg border border-foreground/30 bg-card p-4",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
+      {...props}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <AIActionToolbar
           label="Form fill actions"

@@ -244,8 +244,13 @@ function AgentPlan({
 
   return (
     <section
+      data-slot="agent-plan"
       aria-labelledby={headingId}
-      className={cn("flex flex-col rounded-lg border bg-card", className)}
+      className={cn(
+        "flex flex-col rounded-lg border border-foreground/35 bg-card",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
       {...props}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b p-4">
@@ -416,7 +421,7 @@ function AgentPlan({
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="relative h-9 shrink-0 rounded-md border border-input px-3 text-sm font-medium text-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
+            className="relative h-9 shrink-0 rounded-md border border-foreground/30 bg-card px-3 text-sm font-medium text-foreground shadow-[0_2px_0_0_var(--border)] outline-none transition-[color,background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
           >
             Add
           </button>

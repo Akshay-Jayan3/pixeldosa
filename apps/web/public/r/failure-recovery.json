@@ -1,0 +1,85 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "failure-recovery",
+  "title": "Failure Recovery",
+  "description": "Game-inspired agent failure and recovery panel supporting Cartridge Tilt, Loop Trap, Inventory Full, Checkpoint Continue, and System Overload patterns. Always exposes plain-language failure diagnostics, preserved progress summaries, and concrete recovery actions.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@pixeldosa/pixeldosa-theme",
+    "@pixeldosa/pixel-bot"
+  ],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/failure-recovery/failure-recovery.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { PixelBot } from \"@/components/ui/pixel-bot\";\nimport { cn } from \"@/lib/utils\";\n\nexport type FailurePattern =\n  | \"cartridge-tilt\"\n  | \"loop-trap\"\n  | \"inventory-full\"\n  | \"checkpoint-continue\"\n  | \"system-overload\";\n\nexport const FAILURE_PATTERNS: Record<\n  FailurePattern,\n  {\n    title: string;\n    code: string;\n    message: string;\n    primaryAction: string;\n    secondaryAction: string;\n    defaultReason: string;\n  }\n> = {\n  \"cartridge-tilt\": {\n    title: \"Cartridge Tilt!\",\n    code: \"ERR_TIMEOUT\",\n    message: \"Oops! I lost connection while working on this step. I've kept everything completed so far.\",\n    primaryAction: \"Retry Step\",\n    secondaryAction: \"Inspect Error\",\n    defaultReason: \"Tool request `fetch_repo_index` timed out after 15,000ms.\",\n  },\n  \"loop-trap\": {\n    title: \"Loop Trap\",\n    code: \"ERR_LOOP_DETECTED\",\n    message: \"I think I'm going in circles. Let me stop here so I don't waste your time.\",\n    primaryAction: \"Break Loop\",\n    secondaryAction: \"Steer Agent\",\n    defaultReason: \"Repeated identical `search_docs` call 4 times without new facts.\",\n  },\n  \"inventory-full\": {\n    title: \"Inventory Full\",\n    code: \"ERR_CONTEXT_CAP\",\n    message: \"I'm running out of workspace. I can organise older information before continuing.\",\n    primaryAction: \"Compact Memory\",\n    secondaryAction: \"Review Storage\",\n    defaultReason: \"Context window reached 94% capacity (118k / 128k tokens used).\",\n  },\n  \"checkpoint-continue\": {\n    title: \"Checkpoint Continue\",\n    code: \"ERR_CHECKPOINT\",\n    message: \"I couldn't finish this run, but I saved the last successful checkpoint. We can continue from there.\",\n    primaryAction: \"Rewind to Checkpoint\",\n    secondaryAction: \"Review Completed Work\",\n    defaultReason: \"Step 4 failed validation; Steps 1–3 are safely persisted.\",\n  },\n  \"system-overload\": {\n    title: \"System Overload\",\n    code: \"ERR_RATE_LIMIT\",\n    message: \"I've reached a limit on this run. Your existing progress is preserved. Here's what we can do next.\",\n    primaryAction: \"Save Run\",\n    secondaryAction: \"Adjust Plan\",\n    defaultReason: \"Provider token-per-minute quota reached for this workspace.\",\n  },\n};\n\nexport const failureRecoveryVariants = cva(\n  \"flex w-full flex-col gap-4 rounded-lg border bg-card p-4 text-card-foreground\",\n  {\n    variants: {\n      severity: {\n        blocked: \"border-[var(--agent-blocked)]/50\",\n        warning: \"border-[var(--agent-waiting)]/50\",\n      },\n    },\n    defaultVariants: {\n      severity: \"blocked\",\n    },\n  }\n);\n\nexport interface FailureRecoveryProps\n  extends React.ComponentPropsWithoutRef<\"section\">,\n    VariantProps<typeof failureRecoveryVariants> {\n  /** Game-inspired failure pattern communicating the root problem. */\n  pattern: FailurePattern;\n  /** Plain-language technical reason (never hidden behind retro graphics). */\n  reason?: string;\n  /** Summary of completed work preserved across the failure. */\n  preservedWork?: string;\n  /** Optional override for the primary recovery button label. */\n  primaryLabel?: string;\n  /** Optional override for the secondary inspection button label. */\n  secondaryLabel?: string;\n  /** Callback when the primary recovery action is clicked. */\n  onPrimaryAction?: () => void;\n  /** Callback when the secondary action is clicked. */\n  onSecondaryAction?: () => void;\n}\n\nfunction PatternGlyph({ pattern }: { pattern: FailurePattern }) {\n  return (\n    <svg\n      aria-hidden=\"true\"\n      data-pd-decorative=\"\"\n      viewBox=\"0 0 32 32\"\n      shapeRendering=\"crispEdges\"\n      className=\"size-10 shrink-0\"\n    >\n      {pattern === \"cartridge-tilt\" && (\n        <g transform=\"rotate(-8 16 16)\">\n          <rect x=\"6\" y=\"4\" width=\"20\" height=\"24\" rx=\"2\" fill=\"var(--secondary)\" stroke=\"var(--foreground)\" strokeWidth=\"1.5\" />\n          <rect x=\"9\" y=\"8\" width=\"14\" height=\"8\" fill=\"var(--agent-blocked-soft)\" stroke=\"var(--agent-blocked)\" strokeWidth=\"1\" />\n          <rect x=\"10\" y=\"21\" width=\"12\" height=\"3\" fill=\"var(--foreground)\" />\n        </g>\n      )}\n      {pattern === \"loop-trap\" && (\n        <g>\n          <rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\" fill=\"var(--agent-waiting-soft)\" stroke=\"var(--agent-waiting)\" strokeWidth=\"1.5\" />\n          <path d=\"M10 14a6 6 0 1 1 2 5\" fill=\"none\" stroke=\"var(--agent-waiting)\" strokeWidth=\"2.5\" strokeLinecap=\"square\" />\n          <rect x=\"8\" y=\"12\" width=\"4\" height=\"4\" fill=\"var(--agent-waiting)\" />\n        </g>\n      )}\n      {pattern === \"inventory-full\" && (\n        <g>\n          <rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"2\" fill=\"var(--secondary)\" stroke=\"var(--foreground)\" strokeWidth=\"1.5\" />\n          <rect x=\"7\" y=\"10\" width=\"5\" height=\"5\" fill=\"var(--agent-waiting)\" />\n          <rect x=\"13.5\" y=\"10\" width=\"5\" height=\"5\" fill=\"var(--agent-waiting)\" />\n          <rect x=\"20\" y=\"10\" width=\"5\" height=\"5\" fill=\"var(--agent-blocked)\" />\n          <rect x=\"7\" y=\"17\" width=\"5\" height=\"5\" fill=\"var(--agent-waiting)\" />\n          <rect x=\"13.5\" y=\"17\" width=\"5\" height=\"5\" fill=\"var(--agent-waiting)\" />\n          <rect x=\"20\" y=\"17\" width=\"5\" height=\"5\" fill=\"var(--agent-blocked)\" />\n        </g>\n      )}\n      {pattern === \"checkpoint-continue\" && (\n        <g>\n          <rect x=\"7\" y=\"4\" width=\"3\" height=\"24\" fill=\"var(--foreground)\" />\n          <rect x=\"10\" y=\"6\" width=\"15\" height=\"10\" fill=\"var(--agent-done)\" stroke=\"var(--foreground)\" strokeWidth=\"1.2\" />\n          <rect x=\"4\" y=\"26\" width=\"12\" height=\"3\" fill=\"var(--foreground)\" />\n        </g>\n      )}\n      {pattern === \"system-overload\" && (\n        <g>\n          <rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"2\" fill=\"var(--agent-blocked-soft)\" stroke=\"var(--agent-blocked)\" strokeWidth=\"1.5\" />\n          <rect x=\"8\" y=\"18\" width=\"4\" height=\"4\" fill=\"var(--agent-done)\" />\n          <rect x=\"14\" y=\"14\" width=\"4\" height=\"8\" fill=\"var(--agent-waiting)\" />\n          <rect x=\"20\" y=\"10\" width=\"4\" height=\"12\" fill=\"var(--agent-blocked)\" />\n        </g>\n      )}\n    </svg>\n  );\n}\n\n/**\n * Game-inspired failure and recovery card. Expresses failures as clear machine\n * events while always exposing the real error reason, preserved work, and\n * concrete recovery actions.\n */\nconst FailureRecovery = React.forwardRef<HTMLElement, FailureRecoveryProps>(\n  function FailureRecovery(\n    {\n      pattern,\n      reason,\n      preservedWork = \"Completed steps remain saved and ready to resume.\",\n      primaryLabel,\n      secondaryLabel,\n      onPrimaryAction,\n      onSecondaryAction,\n      severity,\n      className,\n      ...props\n    },\n    ref\n  ) {\n    const meta = FAILURE_PATTERNS[pattern];\n    const [showDetails, setShowDetails] = React.useState(false);\n    const effectiveSeverity =\n      severity ??\n      (pattern === \"loop-trap\" || pattern === \"inventory-full\" ? \"warning\" : \"blocked\");\n\n    return (\n      <section\n        ref={ref}\n        data-slot=\"failure-recovery\"\n        data-pattern={pattern}\n        role=\"alert\"\n        className={cn(failureRecoveryVariants({ severity: effectiveSeverity }), className)}\n        {...props}\n      >\n        <div className=\"flex items-start gap-3\">\n          <div className=\"flex shrink-0 items-center gap-2 rounded-md border bg-background p-2\">\n            <PixelBot state=\"blocked\" variant=\"mark\" size=\"sm\" hideLabel />\n            <PatternGlyph pattern={pattern} />\n          </div>\n\n          <div className=\"min-w-0 flex-1\">\n            <div className=\"flex flex-wrap items-center gap-2\">\n              <h3\n                className={cn(\n                  \"font-display text-base font-semibold tracking-tight\",\n                  effectiveSeverity === \"warning\"\n                    ? \"text-[var(--agent-waiting)]\"\n                    : \"text-[var(--agent-blocked)]\"\n                )}\n              >\n                {meta.title}\n              </h3>\n              <span className=\"rounded-sm border bg-muted px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-wider text-muted-foreground\">\n                {meta.code}\n              </span>\n            </div>\n            <p className=\"mt-1 text-sm leading-relaxed text-foreground\">{meta.message}</p>\n          </div>\n        </div>\n\n        <div className=\"rounded-md border bg-background px-3 py-2 text-xs text-muted-foreground\">\n          <div className=\"flex flex-wrap items-center justify-between gap-2\">\n            <span>\n              <strong className=\"font-medium text-foreground\">Preserved:</strong> {preservedWork}\n            </span>\n            <button\n              type=\"button\"\n              onClick={() => setShowDetails((v) => !v)}\n              aria-expanded={showDetails}\n              className=\"font-mono text-[0.6875rem] underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n            >\n              {showDetails ? \"Hide details\" : \"Details\"}\n            </button>\n          </div>\n          {showDetails && (\n            <p className=\"mt-2 border-t pt-2 font-mono text-[0.75rem] text-foreground\">\n              {reason ?? meta.defaultReason}\n            </p>\n          )}\n        </div>\n\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <button\n            type=\"button\"\n            onClick={onPrimaryAction}\n            className=\"inline-flex h-9 items-center justify-center rounded-md border border-foreground bg-[var(--highlight)] px-3.5 text-xs font-semibold text-[var(--highlight-foreground)] shadow-[0_2px_0_0_var(--foreground)] transition-transform duration-[var(--pd-duration-instant)] hover:brightness-95 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n          >\n            {primaryLabel ?? meta.primaryAction}\n          </button>\n          <button\n            type=\"button\"\n            onClick={onSecondaryAction ?? (() => setShowDetails((v) => !v))}\n            className=\"inline-flex h-9 items-center justify-center rounded-md border bg-secondary px-3.5 text-xs font-medium text-secondary-foreground transition-colors duration-[var(--pd-duration-instant)] hover:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n          >\n            {secondaryLabel ?? meta.secondaryAction}\n          </button>\n        </div>\n      </section>\n    );\n  }\n);\n\nFailureRecovery.displayName = \"FailureRecovery\";\n\nexport { FailureRecovery };\n",
+      "type": "registry:ui",
+      "target": "components/ui/failure-recovery.tsx"
+    }
+  ],
+  "meta": {
+    "engineeringNotes": "Uses a single data-driven pattern map (`FAILURE_PATTERNS`) and expandable inline diagnostics rather than five separate alert components, keeping failure handling uniform and easy to wire to real stream errors.",
+    "motionNotes": "Failure states are user-turn handoffs and hold completely still with zero decorative wobble or shake, preserving calm legibility and `prefers-reduced-motion` parity.",
+    "schema": {
+      "component": "FailureRecovery",
+      "element": "section",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "FailureRecovery",
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "enum": [
+              "cartridge-tilt",
+              "loop-trap",
+              "inventory-full",
+              "checkpoint-continue",
+              "system-overload"
+            ],
+            "description": "Game-inspired failure pattern communicating the root problem."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Plain-language technical reason (never hidden behind retro graphics)."
+          },
+          "preservedWork": {
+            "type": "string",
+            "description": "Summary of completed work preserved across the failure."
+          },
+          "primaryLabel": {
+            "type": "string",
+            "description": "Optional override for the primary recovery button label."
+          },
+          "secondaryLabel": {
+            "type": "string",
+            "description": "Optional override for the secondary inspection button label."
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "events": [
+        {
+          "name": "onPrimaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback when the primary recovery action is clicked."
+        },
+        {
+          "name": "onSecondaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback when the secondary action is clicked."
+        }
+      ]
+    }
+  },
+  "docs": "Always pass a real plain-language `reason` and accurate `preservedWork` summary. Never hide technical root causes behind the pattern title.",
+  "categories": [
+    "ai-assisted",
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

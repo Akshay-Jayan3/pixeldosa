@@ -75,9 +75,11 @@ function AIDisclosure({
 
   return (
     <section
+      data-slot="ai-disclosure"
       aria-labelledby={headingId}
       className={cn(
-        "flex flex-col gap-3 rounded-lg border bg-card p-3",
+        "flex flex-col gap-3 rounded-lg border border-foreground/30 bg-card p-3",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
         consent && "border-[1.5px] border-agent-waiting bg-agent-waiting-soft",
         className
       )}
@@ -156,7 +158,7 @@ function AIDisclosure({
             <button
               type="button"
               onClick={onAllow}
-              className="rounded-md border-[1.5px] border-foreground px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40"
+              className="rounded-md border-[1.5px] border-foreground bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-[0_2px_0_0_var(--border)] outline-none transition-[background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] motion-reduce:transition-none hover:bg-accent active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
             >
               {allowLabel}
             </button>
@@ -165,7 +167,7 @@ function AIDisclosure({
             <button
               type="button"
               onClick={onDecline}
-              className="rounded-md border-[1.5px] border-foreground px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40"
+              className="rounded-md border-[1.5px] border-foreground bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-[0_2px_0_0_var(--border)] outline-none transition-[background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] motion-reduce:transition-none hover:bg-accent active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
             >
               {declineLabel}
             </button>

@@ -35,13 +35,19 @@ function ConfidenceMeter({ confidence, provenance, className }: ConfidenceMeterP
   const filled = confidenceBars[confidence];
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3 text-xs text-muted-foreground", className)}>
+    <div
+      data-slot="confidence-meter"
+      className={cn("flex flex-wrap items-center gap-3 text-xs text-muted-foreground", className)}
+    >
       <span className="flex items-center gap-1.5">
         <span className="inline-flex items-center gap-0.5" aria-hidden="true">
           {[1, 2, 3].map((bar) => (
             <span
               key={bar}
-              className={cn("h-2.5 w-1 rounded-full", bar <= filled ? "bg-foreground" : "bg-border")}
+              className={cn(
+                "h-2.5 w-1 border border-foreground/25",
+                bar <= filled ? "bg-foreground" : "bg-background shadow-[inset_0_1px_0_var(--border)]"
+              )}
             />
           ))}
         </span>

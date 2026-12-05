@@ -209,7 +209,18 @@ function AgentMemory({
   const inferred = rows.filter((row) => row.memory.origin === "inferred");
 
   return (
-    <div ref={rootRef} className={cn("flex flex-col gap-4", className)} aria-labelledby={titleId} role="region" {...props}>
+    <div
+      ref={rootRef}
+      data-slot="agent-memory"
+      className={cn(
+        "flex flex-col gap-4 rounded-lg border border-foreground/30 bg-card p-3",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
+      aria-labelledby={titleId}
+      role="region"
+      {...props}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <Heading id={titleId} className="text-sm font-medium text-foreground">

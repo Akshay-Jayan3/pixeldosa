@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-bot",
+  "title": "Pixel Bot",
+  "description": "A pixel-art CRT robot companion whose face, posture, and motion communicate real agent and machine states (idle, wake, working, thinking, waiting, blocked, recovering, completed). Follows the turn-taking grammar: busy states animate in stepped ticks while user-turn states hold completely still. Supports figure and mark variants in three sizes.",
+  "type": "registry:ui",
+  "categories": ["ai-assisted", "feedback", "motion"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@pixeldosa/pixeldosa-theme"],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/pixel-bot/pixel-bot.tsx",
+      "target": "components/ui/pixel-bot.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Pass the actual run state to `state` rather than decorative moods. Pair with visible status text or set `showMessage` so colour and sprite shape are never the sole signal.",
+  "meta": {
+    "engineeringNotes": "Built as a crisp pixel-grid SVG sprite driven by semantic CSS variables rather than external sprite sheets or raster GIFs, so light/dark theming, arbitrary sizing, and zero-network installation via shadcn work automatically.",
+    "motionNotes": "Machine-turn states (`wake`, `working`, `thinking`, `recovering`) apply a two-step vertical tick using `--pd-duration-slow` so activity is unmistakable; user-turn states (`idle`, `waiting`, `blocked`, `completed`) hold completely still. Under `prefers-reduced-motion: reduce`, stepped animation stops while each state's distinct face and badge remain readable."
+  }
+}

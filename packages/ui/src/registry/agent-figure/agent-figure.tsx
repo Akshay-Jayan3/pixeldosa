@@ -530,6 +530,7 @@ function AgentFigure({
   return (
     <span
       ref={root}
+      data-slot="agent-figure"
       data-pose={pose}
       data-turn={config.turn}
       className={cn(

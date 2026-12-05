@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "failure-recovery",
+  "title": "Failure Recovery",
+  "description": "Game-inspired agent failure and recovery panel supporting Cartridge Tilt, Loop Trap, Inventory Full, Checkpoint Continue, and System Overload patterns. Always exposes plain-language failure diagnostics, preserved progress summaries, and concrete recovery actions.",
+  "type": "registry:ui",
+  "categories": ["ai-assisted", "feedback"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@pixeldosa/pixeldosa-theme", "@pixeldosa/pixel-bot"],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/failure-recovery/failure-recovery.tsx",
+      "target": "components/ui/failure-recovery.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Always pass a real plain-language `reason` and accurate `preservedWork` summary. Never hide technical root causes behind the pattern title.",
+  "meta": {
+    "engineeringNotes": "Uses a single data-driven pattern map (`FAILURE_PATTERNS`) and expandable inline diagnostics rather than five separate alert components, keeping failure handling uniform and easy to wire to real stream errors.",
+    "motionNotes": "Failure states are user-turn handoffs and hold completely still with zero decorative wobble or shake, preserving calm legibility and `prefers-reduced-motion` parity."
+  }
+}

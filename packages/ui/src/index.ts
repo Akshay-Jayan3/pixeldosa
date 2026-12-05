@@ -301,3 +301,26 @@ export {
   type AgentScheduleProps,
   type ScheduleTrigger,
 } from "./registry/agent-schedule/agent-schedule";
+export {
+  PixelBot,
+  pixelBotVariants,
+  type PixelBotProps,
+  type PixelBotState,
+} from "./registry/pixel-bot/pixel-bot";
+export {
+  SteppedProgress,
+  steppedProgressVariants,
+  type SteppedProgressProps,
+  type SteppedProgressStep,
+} from "./registry/stepped-progress/stepped-progress";
+export {
+  FailureRecovery,
+  failureRecoveryVariants,
+  type FailureRecoveryProps,
+  type FailurePattern,
+} from "./registry/failure-recovery/failure-recovery";
+export {
+  GameDialog,
+  gameDialogVariants,
+  type GameDialogProps,
+} from "./registry/game-dialog/game-dialog";

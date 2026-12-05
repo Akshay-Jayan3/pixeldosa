@@ -24,6 +24,7 @@ import {
   type ColorScale,
 } from "../src/design-tokens.js";
 import { duration, easing, stagger } from "../src/motion-tokens.js";
+import { shellColors } from "../src/shell-tokens.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(here, "../dist");
@@ -46,9 +47,14 @@ const motionVars: Record<string, string> = {
   "--pd-stagger-loose": seconds(stagger.loose),
 };
 
+const shellVars: Record<string, string> = Object.fromEntries(
+  Object.entries(shellColors).map(([key, value]) => [`--pd-${key}`, value])
+);
+
 const themeVars: Record<string, string> = {
   radius: radius.base,
   ...motionVars,
+  ...shellVars,
 };
 
 const toVars = (scale: ColorScale) =>

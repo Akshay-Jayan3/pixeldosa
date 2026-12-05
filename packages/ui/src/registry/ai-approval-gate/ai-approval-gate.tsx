@@ -99,9 +99,11 @@ function AIApprovalGate({
 
   return (
     <section
+      data-slot="ai-approval-gate"
       aria-labelledby={headingId}
       className={cn(
-        "flex flex-col gap-4 rounded-lg border bg-card p-4",
+        "flex flex-col gap-4 rounded-lg border border-foreground/35 bg-card p-4",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
         risk === "high" && "border-destructive/40",
         className
       )}

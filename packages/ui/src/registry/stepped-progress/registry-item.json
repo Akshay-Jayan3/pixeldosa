@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepped-progress",
+  "title": "Stepped Progress",
+  "description": "Quantized segmented progress meter and discrete checkpoint trail for multi-step agent runs. Expresses progress in countable blocks and milestone nodes rather than smooth percentages, pairing tabular counters with optional step checklists.",
+  "type": "registry:ui",
+  "categories": ["ai-assisted", "feedback", "motion"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@pixeldosa/pixeldosa-theme"],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/stepped-progress/stepped-progress.tsx",
+      "target": "components/ui/stepped-progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Use `variant=\"meter\"` for segmented bars and `variant=\"checkpoints\"` for milestone trails. Keep `total` aligned with real execution stages.",
+  "meta": {
+    "engineeringNotes": "Built as a CSS Grid of discrete cells with native `role=\"progressbar\"` ARIA attributes rather than an HTML `<progress>` element, giving both quantized segment geometry and clean token styling across light and dark modes.",
+    "motionNotes": "Only the active frontier cell pulses gently in opacity (`pd-cell-pulse-opacity`) while `tone=\"working\"`; completed, blocked, and waiting states hold still. Under `prefers-reduced-motion: reduce`, cell color changes communicate progress without pulse animation."
+  }
+}

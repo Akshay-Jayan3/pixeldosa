@@ -78,7 +78,15 @@ function AgentSteer({
   const latest = steers[steers.length - 1];
 
   return (
-    <div className={cn("flex flex-col gap-3", className)} {...props}>
+    <div
+      data-slot="agent-steer"
+      className={cn(
+        "flex flex-col gap-3 rounded-lg border border-foreground/30 bg-card p-3",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
+      {...props}
+    >
       {steers.length > 0 ? (
         <ul id={listId} aria-label="Redirects" className="flex flex-col gap-2">
           {steers.map((steer) => {

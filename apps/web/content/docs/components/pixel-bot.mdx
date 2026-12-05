@@ -1,0 +1,26 @@
+---
+title: Pixel Bot
+description: A friendly pixel-art CRT robot character whose expression and posture track real machine and agent execution states.
+---
+
+## Usage
+
+```tsx
+import { PixelBot } from "@/components/ui/pixel-bot";
+
+<PixelBot state="working" showMessage />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"idle" \| "wake" \| "working" \| "thinking" \| "waiting" \| "blocked" \| "recovering" \| "completed"` | `"idle"` | Operational state of the machine or agent run. |
+| `variant` | `"figure" \| "mark"` | `"figure"` | Full robot character or compact CRT head mark. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Sprite size (`40px`, `64px`, or `96px`). |
+| `layout` | `"inline" \| "stacked"` | `"inline"` | Arrangement of the sprite and label. |
+| `label` | `string` | State default | Optional custom status label. |
+| `showMessage` | `boolean` | `false` | Displays the friendly state message below the label. |
+| `hideLabel` | `boolean` | `false` | Hides visible text while preserving `aria-label`. |
+| `announce` | `boolean` | `false` | Announces state updates in an `aria-live="polite"` region. |
+| `still` | `boolean` | `false` | Disables stepped animation even during machine-turn states. |

@@ -161,6 +161,7 @@ function PromptComposer({
 
   return (
     <form
+      data-slot="prompt-composer"
       onSubmit={(event) => {
         event.preventDefault();
         submit();
@@ -180,7 +181,7 @@ function PromptComposer({
         takeFiles(event.dataTransfer.files);
       }}
       className={cn(
-        "flex flex-col gap-2 rounded-lg border bg-card p-2 transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] motion-reduce:transition-none has-[textarea:focus-visible]:border-foreground/40 has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/40",
+        "flex flex-col gap-2 rounded-lg border border-foreground/30 bg-card p-2 shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)] transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] motion-reduce:transition-none has-[textarea:focus-visible]:border-foreground/40 has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/40",
         dragging && "border-dashed border-foreground/60 bg-accent/40",
         className
       )}

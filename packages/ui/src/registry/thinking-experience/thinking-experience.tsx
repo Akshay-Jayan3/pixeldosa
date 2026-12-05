@@ -72,6 +72,24 @@ export interface ThinkingExperienceProps extends React.ComponentPropsWithoutRef<
 
 const USER_TURN: AgentState[] = ["asking", "awaitingApproval", "suggesting"];
 const TERMINAL: AgentState[] = ["done", "failed", "cancelled"];
+const STATE_LABEL: Partial<Record<AgentState, string>> = {
+  queued: "READY",
+  asking: "YOUR TURN",
+  awaitingApproval: "YOUR TURN",
+  suggesting: "YOUR TURN",
+  failed: "BLOCKED",
+  cancelled: "STOPPED",
+  done: "COMPLETE",
+};
+const STATE_MARK: Partial<Record<AgentState, string>> = {
+  queued: "bg-muted-foreground",
+  asking: "bg-[var(--agent-waiting)]",
+  awaitingApproval: "bg-[var(--agent-waiting)]",
+  suggesting: "bg-[var(--agent-waiting)]",
+  failed: "bg-[var(--agent-blocked)]",
+  cancelled: "bg-[var(--agent-blocked)]",
+  done: "bg-[var(--agent-done)]",
+};
 
 /**
  * A complete agent run, orchestrated — the composed surface the individual AI-tier
@@ -105,13 +123,32 @@ function ThinkingExperience({
   const userTurn = USER_TURN.includes(state);
   const terminal = TERMINAL.includes(state);
   const interrupt = (state === "asking" && ask) || (state === "awaitingApproval" && approval);
+  const stateLabel = STATE_LABEL[state] ?? "MACHINE ACTIVE";
+  const stateMark = STATE_MARK[state] ?? "bg-[var(--agent-working)]";
 
   return (
     <section
+      data-slot="thinking-experience"
+      data-agent-state={state}
       aria-label="Agent run"
-      className={cn("flex flex-col gap-3 rounded-lg border bg-card p-3", className)}
+      className={cn(
+        "flex flex-col overflow-hidden rounded-lg border border-foreground/40 bg-card text-card-foreground",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
       {...props}
     >
+      <header className="flex items-center justify-between gap-3 border-b border-foreground/20 bg-muted/70 px-3 py-2">
+        <span className="flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-foreground">
+          <span aria-hidden="true" className={cn("size-2.5 border border-foreground/50", stateMark)} />
+          Agent run
+        </span>
+        <span aria-hidden="true" className="font-mono text-[0.625rem] font-semibold tracking-wide text-muted-foreground">
+          {stateLabel}
+        </span>
+      </header>
+
+      <div className="flex flex-col gap-3 p-3">
       {/* The machine's own account of itself. It steps down — but is never disabled —
           when control passes back: you must always be able to stop a run, including
           one that is waiting on you.
@@ -165,7 +202,6 @@ function ThinkingExperience({
         <div className="rounded-lg ring-2 ring-ring/30">
           {state === "asking" && ask ? (
             <AgentAsk
-
               headingLevel={headingLevel}
               source={ask.source}
               question={ask.question}
@@ -180,7 +216,6 @@ function ThinkingExperience({
 
           {state === "awaitingApproval" && approval ? (
             <AIApprovalGate
-
               headingLevel={headingLevel}
               action={approval.action}
               risk={approval.risk}
@@ -214,6 +249,7 @@ function ThinkingExperience({
           ) : null}
         </div>
       ) : null}
+      </div>
     </section>
   );
 }

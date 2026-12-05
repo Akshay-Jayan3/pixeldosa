@@ -180,7 +180,7 @@ function DiffAccept({
 
   if (conflict) {
     return (
-      <div className={cn("flex flex-col gap-2 rounded-md border bg-muted p-3", className)}>
+      <div data-slot="diff-accept" className={cn("flex flex-col gap-2 rounded-md border border-foreground/25 bg-muted p-3 shadow-[0_2px_0_0_var(--border)]", className)}>
         <p className="text-sm text-foreground">
           This text has changed since this suggestion was generated, so it can't be
           safely applied.
@@ -199,7 +199,7 @@ function DiffAccept({
   }
 
   return (
-    <div className={cn("flex flex-col gap-2 rounded-md border bg-muted p-3", className)}>
+    <div data-slot="diff-accept" className={cn("flex flex-col gap-2 rounded-md border border-foreground/25 bg-muted p-3 shadow-[0_2px_0_0_var(--border)]", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         {/* tabular-nums: without it the line jumps as the count crosses 9 → 10, since
             1 and 4 are different widths in the proportional face. */}

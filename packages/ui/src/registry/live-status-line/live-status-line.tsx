@@ -67,6 +67,7 @@ function LiveStatusLine({
 
   return (
     <div
+      data-slot="live-status-line"
       className={cn(
         // min-h keeps the line from reflowing its container as the text changes length.
         "flex min-h-8 items-center gap-2.5 text-sm",

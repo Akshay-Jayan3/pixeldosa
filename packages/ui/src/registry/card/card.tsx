@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "group flex overflow-hidden rounded-xl border border-border bg-card text-card-foreground",
+  "group flex overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_2px_0_0_var(--border)]",
   {
     variants: {
       /**

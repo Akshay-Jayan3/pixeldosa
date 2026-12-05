@@ -1,0 +1,24 @@
+---
+title: Stepped Progress
+description: Quantized segmented progress meter and discrete checkpoint trail for multi-step agent and hardware runs.
+---
+
+## Usage
+
+```tsx
+import { SteppedProgress } from "@/components/ui/stepped-progress";
+
+<SteppedProgress value={3} total={5} label="Step 3 of 5" meta="Est. 1 min" />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Completed discrete segments or steps. |
+| `total` | `number` | `10` | Total number of discrete segments. |
+| `variant` | `"meter" \| "checkpoints"` | `"meter"` | Segmented bar or horizontal checkpoint trail. |
+| `tone` | `"working" \| "waiting" \| "blocked" \| "done"` | `"working"` | Semantic agent token tint for filled cells. |
+| `label` | `string` | — | Stage heading above the meter. |
+| `meta` | `string` | — | Right-aligned tabular metadata string. |
+| `steps` | `SteppedProgressStep[]` | — | Optional discrete steps or checkpoint items. |

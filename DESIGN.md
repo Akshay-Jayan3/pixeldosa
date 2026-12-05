@@ -1,42 +1,127 @@
-# PixelDosa — DESIGN.md
+# PixelDosa — DESIGN.md (LOCKED SPEC · PD-01)
 
-A design engineering system for AI startups. This file is the standing reference for
-**visual identity, UI/UX rules, and taste** — check it before generating or reviewing
-any UI, the same way `SKILL.md` is checked before building a component. Where the two
-overlap, `SKILL.md` governs *process* (research → plan → build → QA); this file governs
-*what the result should look and feel like*.
+A design engineering system for human-centered AI products. This file is the **locked
+standing reference** for visual identity, UI/UX rules, and taste — check it before
+generating, evolving, or reviewing any component or screen. Where `DESIGN.md` and
+`SKILL.md` overlap, `SKILL.md` governs *process* (research → plan → build → QA); this
+file governs *what the result looks, sounds, and feels like*.
 
-Format follows the emerging [DESIGN.md convention](https://github.com/voltagent/awesome-design-md)
-(Google Labs, Apache 2.0, 2026) — machine-readable tokens paired with human-readable
-rationale, so any agent (not only Claude Code) can pick this up and stay consistent.
+Format follows the [DESIGN.md convention](https://github.com/voltagent/awesome-design-md)
+— machine-readable tokens paired with human-readable rationale.
 
 ---
 
-## 1. Identity, in one paragraph
+## 1. Identity & Proportions (75 / 15 / 10)
 
-Ink on paper. Light is the default: a warm off-white page, near-black ink, pencil-grey
-secondary text, and `1px` rules for depth instead of shadows. `primary` is the ink
-itself, so contrast carries hierarchy. The visual palette stays ink, paper, and neutral
-surfaces, with soft lilac, peach, and butter used only as illustration fills. Agent
-marker colours are reserved for agent states. The agent has a body:
-`Agent Figure`, a hand-drawn character whose pose says what a run is doing, how sure it
-is, and when it needs the person. The whole identity reads as **a sketchbook, not a
-glowing screen**: handcrafted and a little playful, never gradients, glass, orbs or
-glow. Dark mode is the same drawing in reverse, not a separate brand.
+**Vintage machine on the outside. Modern, tactile Macintosh OS software on the inside.**
 
-The signature is **precise UI with a human hand at the edges**. Product typography,
-controls, and interaction patterns stay clear and familiar; selective pen marks,
-handwritten notes, and a hard ink-offset lift give the docs and featured surfaces their
-character. Treat those marks like annotations, not texture on every component. Use the
-existing agent colours only when they communicate agent state; the rest stays in ink.
-Grids and ruled separators belong on selected marketing and documentation surfaces as
-layout cues; keep them faint, purposeful, and behind content.
-Use Space Grotesk for prominent marketing and section headings, with the existing
-system sans retained for body copy and controls and Kalam reserved for short annotations.
+PixelDosa follows an explicit creative balance across every screen:
 
-If a screen would look identical as a static Figma frame — no real state, no
-manipulation, no motion earning its place — it is not on-brand for this system. See
-§4 for the concrete filter.
+- **75% Classic Macintosh Interface:** Warm cream/parchment surfaces (`#F6F1E7`),
+  crisp dark ink borders, tactile 3D button bevels (`0 2px 0 0`), clear folder tabs,
+  monospace file metadata, and sharp readable typography.
+- **15% Pixel-Art Personality:** `Pixel Bot` CRT companion, crisp pixel-grid badges,
+  dithered ordered-Bayer horizon wallpapers, and subtle restrained scanlines.
+- **10% Game-Inspired Interactions:** Stepped progress meters, exploration XP/levels,
+  optional quest checklists, `Game Dialog`, and honest machine failure patterns
+  (`Cartridge Tilt`, `Loop Trap`, `Inventory Full`, `Checkpoint Continue`,
+  `System Overload`).
+
+PixelDosa has two distinct visual layers:
+
+- **The machine shell (`apps/web`)** is the permanent physical identity: warm vintage
+  plastic, graphite bezel, mechanical `POWER` / `SOUND` / `VOL 0–7` / `MODE` / `SCAN`
+  controls, status LEDs, and internal OS window scrolling so the hardware stays anchored.
+- **The OS display (`packages/ui`)** is the reusable product: crisp, accessible,
+  tactile React + Tailwind components that install cleanly via `shadcn add` without
+  importing the CRT shell.
+
+Inside the display, **Mac Paper OS** (`oklch(0.962 0.015 84)`) is the default mode,
+paired with **Phosphor CRT** (`oklch(0.165 0.018 228)`) via the physical `MODE` switch.
+Signature accents stay disciplined: **Periwinkle-Purple** (`illustration-lilac`, `secondary`,
+`accent`) marks active selection, secondary tactile pills, and focus rings; **Sunny
+Yellow** (`highlight`, `illustration-butter`) marks primary `Run Agent` hardware CTAs and
+highlighted machine keys; **Mint** (`agent-done`) marks stable/success feedback; **Blue**
+(`agent-working`) marks ongoing work; and **Red** (`agent-blocked`) marks errors.
+
+Creative-coding backdrops (4×4 Bayer ordered-dither canvas horizons) must stay
+lightweight (<3 KB, tiny offscreen raster scaled with `pixelated`, paused when hidden
+or under `prefers-reduced-motion`) so initial paint remains instant. Hover-only NeoCities
+micro-jiggle (`.pd-retro-jiggle`) is permitted strictly on small interactive icons and
+badges with `prefers-reduced-motion: reduce` fallback.
+
+---
+
+## 1a. Machine shell
+
+The shell must establish nostalgia without compromising navigation or readability.
+It is presentation hardware, not a decorative replacement for the component system.
+The component library remains independently reusable and must never require importing
+the shell.
+
+### Physical direction
+
+- Use warm beige or slightly yellowed plastic for the hardware face and graphite,
+  navy, or charcoal for the deep display bezel.
+- Use tactile borders, subtle panel divisions, recessed areas, small screws, and
+  restrained hardware labels.
+- Use physical-looking power, sound, mode, and status controls.
+- Use a seven-step volume control for master audio. It must start quiet and must not
+  produce sound before a user interaction allows it.
+- Show status with text as well as light, pixels, or colour.
+- Use speaker grille patterns and tiny manufacturer-style annotations selectively.
+- Keep scanlines, pixel texture, curvature, and CRT effects restrained. Text, code,
+  controls, and documentation must remain sharp and usable.
+
+### Hardware controls
+
+Every shell control must perform a real action:
+
+- **POWER** controls the PixelDosa machine experience, not the user's underlying work.
+- **SOUND** toggles master audio and opens or updates sound preferences.
+- **VOLUME** changes volume in seven discrete steps.
+- **MODE** switches between available machine/display modes.
+- **STATUS** reports whether the application or relevant agent session is active.
+
+Decorative controls are not allowed. An element that resembles a button or switch must
+behave as one. Controls need visible focus, a minimum 44×44px target, and a state
+announced by text or ARIA.
+
+### Shell scope
+
+Keep these concerns outside the distributable UI registry packages:
+
+- `PixelDosaMachine`
+- `HardwareFrame`
+- `BrandPanel`
+- `CRTBezel`
+- `CRTDisplay`
+- `HardwareControls`
+- `SoundEngine`
+
+Keep component primitives inside `packages/ui/src/registry`. A developer must be able
+to use a PixelDosa component without importing the CRT or web sound engine.
+
+### CRT display navigation
+
+The CRT contains the working application and component system. Suggested navigation:
+`Overview`, `Components`, `Agent Experience`, `Game UI`, `Hardware Controls`,
+`Failure & Recovery`, `Sound Lab`, `Motion Lab`, `Design Tokens`, and `Documentation`.
+
+Navigation should feel like a compact vintage operating system while remaining keyboard,
+screen-reader, pointer, and touch friendly. Component pages keep preview, variants,
+states, controls, code, usage, accessibility, and motion behavior easy to discover.
+
+### Responsive behavior
+
+- **Desktop:** show the full machine experience, including visible hardware and controls.
+- **Tablet:** simplify the frame while giving the CRT most of the available width.
+- **Mobile:** use a compact device-inspired application layout. Prioritize readable
+  components over reproducing a miniature desktop CRT.
+
+The shell may become more compact or shed nonessential ornament at smaller widths,
+but display controls and application content must remain at least 44px targets and
+usable down to 375px.
 
 ---
 
@@ -45,74 +130,78 @@ manipulation, no motion earning its place — it is not on-brand for this system
 ```yaml
 color:
   light:
-    background: "oklch(0.975 0.005 106)"
-    foreground: "oklch(0.231 0.004 264)"
-    card: "oklch(0.993 0.003 106)"
-    card-foreground: "oklch(0.231 0.004 264)"
-    popover: "oklch(0.993 0.003 106)"
-    popover-foreground: "oklch(0.231 0.004 264)"
-    illustration-lilac: "oklch(0.88 0.055 305)"
-    illustration-peach: "oklch(0.89 0.055 42)"
-    illustration-butter: "oklch(0.92 0.065 92)"
-    primary: "oklch(0.231 0.004 264)"
-    primary-foreground: "oklch(0.993 0.003 106)"
-    secondary: "oklch(0.948 0.008 99)"
-    secondary-foreground: "oklch(0.231 0.004 264)"
-    muted: "oklch(0.948 0.008 99)"
-    muted-foreground: "oklch(0.493 0.008 268)"
-    accent: "oklch(0.948 0.008 99)"
-    accent-foreground: "oklch(0.231 0.004 264)"
-    destructive: "oklch(0.55 0.22 27)"
+    background: "oklch(0.962 0.015 84)"
+    foreground: "oklch(0.208 0.016 268)"
+    card: "oklch(0.986 0.008 86)"
+    card-foreground: "oklch(0.208 0.016 268)"
+    popover: "oklch(0.986 0.008 86)"
+    popover-foreground: "oklch(0.208 0.016 268)"
+    illustration-lilac: "oklch(0.71 0.145 284)"
+    illustration-peach: "oklch(0.84 0.145 84)"
+    illustration-butter: "oklch(0.92 0.065 86)"
+    primary: "oklch(0.208 0.016 268)"
+    primary-foreground: "oklch(0.986 0.008 86)"
+    secondary: "oklch(0.925 0.022 282)"
+    secondary-foreground: "oklch(0.208 0.016 268)"
+    muted: "oklch(0.928 0.016 84)"
+    muted-foreground: "oklch(0.455 0.018 268)"
+    accent: "oklch(0.895 0.055 284)"
+    accent-foreground: "oklch(0.208 0.016 268)"
+    highlight: "oklch(0.875 0.165 94)"
+    highlight-foreground: "oklch(0.208 0.016 268)"
+    destructive: "oklch(0.55 0.21 26)"
     destructive-foreground: "oklch(0.985 0.005 24)"
-    border: "oklch(0.909 0.008 99)"
-    input: "oklch(0.850 0.011 101)"
-    ring: "oklch(0.493 0.008 268)"
-    agent-working: "oklch(0.506 0.182 265)"
-    agent-working-soft: "oklch(0.937 0.024 268)"
-    agent-waiting: "oklch(0.532 0.137 50)"
-    agent-waiting-soft: "oklch(0.949 0.031 71)"
-    agent-blocked: "oklch(0.523 0.171 28)"
-    agent-blocked-soft: "oklch(0.932 0.028 26)"
-    agent-done: "oklch(0.516 0.119 149)"
-    agent-done-soft: "oklch(0.942 0.025 149)"
+    border: "oklch(0.795 0.020 82)"
+    input: "oklch(0.745 0.022 82)"
+    ring: "oklch(0.62 0.155 284)"
+    agent-working: "oklch(0.545 0.175 262)"
+    agent-working-soft: "oklch(0.935 0.032 262)"
+    agent-waiting: "oklch(0.545 0.140 88)"
+    agent-waiting-soft: "oklch(0.955 0.060 94)"
+    agent-blocked: "oklch(0.535 0.180 26)"
+    agent-blocked-soft: "oklch(0.934 0.032 26)"
+    agent-done: "oklch(0.525 0.125 154)"
+    agent-done-soft: "oklch(0.938 0.042 154)"
   dark:
-    background: "oklch(0.198 0.004 129)"
-    foreground: "oklch(0.939 0.007 97)"
-    card: "oklch(0.233 0.004 129)"
-    card-foreground: "oklch(0.939 0.007 97)"
-    popover: "oklch(0.233 0.004 129)"
-    popover-foreground: "oklch(0.939 0.007 97)"
-    illustration-lilac: "oklch(0.36 0.035 305)"
-    illustration-peach: "oklch(0.37 0.035 42)"
-    illustration-butter: "oklch(0.39 0.04 92)"
-    primary: "oklch(0.939 0.007 97)"
-    primary-foreground: "oklch(0.198 0.004 129)"
-    secondary: "oklch(0.279 0.006 122)"
-    secondary-foreground: "oklch(0.939 0.007 97)"
-    muted: "oklch(0.279 0.006 122)"
-    muted-foreground: "oklch(0.711 0.010 100)"
-    accent: "oklch(0.285 0.006 122)"
-    accent-foreground: "oklch(0.939 0.007 97)"
-    destructive: "oklch(0.653 0.184 24)"
+    background: "oklch(0.165 0.018 228)"
+    foreground: "oklch(0.948 0.010 90)"
+    card: "oklch(0.208 0.020 228)"
+    card-foreground: "oklch(0.948 0.010 90)"
+    popover: "oklch(0.208 0.020 228)"
+    popover-foreground: "oklch(0.948 0.010 90)"
+    illustration-lilac: "oklch(0.62 0.13 284)"
+    illustration-peach: "oklch(0.76 0.135 82)"
+    illustration-butter: "oklch(0.36 0.045 86)"
+    primary: "oklch(0.948 0.010 90)"
+    primary-foreground: "oklch(0.165 0.018 228)"
+    secondary: "oklch(0.265 0.028 262)"
+    secondary-foreground: "oklch(0.948 0.010 90)"
+    muted: "oklch(0.248 0.020 228)"
+    muted-foreground: "oklch(0.745 0.018 210)"
+    accent: "oklch(0.305 0.065 284)"
+    accent-foreground: "oklch(0.948 0.010 90)"
+    highlight: "oklch(0.865 0.165 94)"
+    highlight-foreground: "oklch(0.185 0.018 268)"
+    destructive: "oklch(0.658 0.185 25)"
     destructive-foreground: "oklch(0.16 0.02 24)"
-    border: "oklch(0.311 0.005 122)"
-    input: "oklch(0.381 0.007 118)"
-    ring: "oklch(0.711 0.010 100)"
-    agent-working: "oklch(0.731 0.122 267)"
-    agent-working-soft: "oklch(0.289 0.052 266)"
-    agent-waiting: "oklch(0.779 0.127 63)"
-    agent-waiting-soft: "oklch(0.299 0.038 69)"
-    agent-blocked: "oklch(0.712 0.147 26)"
-    agent-blocked-soft: "oklch(0.287 0.042 25)"
-    agent-done: "oklch(0.761 0.131 152)"
-    agent-done-soft: "oklch(0.296 0.043 152)"
+    border: "oklch(0.345 0.026 226)"
+    input: "oklch(0.395 0.028 226)"
+    ring: "oklch(0.71 0.145 284)"
+    agent-working: "oklch(0.68 0.145 258)"
+    agent-working-soft: "oklch(0.275 0.055 258)"
+    agent-waiting: "oklch(0.855 0.155 94)"
+    agent-waiting-soft: "oklch(0.305 0.052 92)"
+    agent-blocked: "oklch(0.69 0.155 26)"
+    agent-blocked-soft: "oklch(0.285 0.048 26)"
+    agent-done: "oklch(0.73 0.125 156)"
+    agent-done-soft: "oklch(0.285 0.045 156)"
 
 radius:
-  base: 0.75rem   # --radius, everything else derives from this
-  sm: "calc(var(--radius) - 4px)"   # 8px
-  md: "calc(var(--radius) - 2px)"   # 10px
-  lg: "var(--radius)"               # 12px
-  xl: "calc(var(--radius) + 4px)"   # 16px
+  base: 0.5rem   # --radius, everything else derives from this
+  sm: "calc(var(--radius) - 4px)"   # 4px
+  md: "calc(var(--radius) - 2px)"   # 6px
+  lg: "var(--radius)"               # 8px
+  xl: "calc(var(--radius) + 4px)"   # 12px
 
 spacing:  # 4px base unit, rem values
   0: 0rem
@@ -169,6 +258,23 @@ motion:
   reducedMotion:
     duration: 0.01  # near-zero, not zero -- must still fire completion callbacks
     easing: standard
+
+shell:
+  # Separate machine-shell tokens may be added to packages/tokens/src/*.ts.
+  # They must never leak into reusable component primitives.
+  surfaces:
+    shell-plastic: "warm beige or yellowed vintage plastic"
+    shell-graphite: "dark graphite or charcoal hardware"
+    crt-bezel: "deep graphite, charcoal, or dark navy"
+  controls:
+    power: "mechanical; pressed state communicates screen power"
+    sound: "toggle; state and label communicate mute"
+    volume: "0–7 discrete stepped control"
+    mode: "switches display mode, never underlying application state"
+  effects:
+    scanlines: "restrained; never obscure content"
+    curvature: "optional; must not distort text or controls"
+    pixelTexture: "selected hardware surfaces only"
 ```
 
 CSS custom property names (what actually ships in generated `tokens.css`):
@@ -282,6 +388,66 @@ Full vocabulary, protocol mappings, and component set:
 
 ---
 
+## 3b. Agent execution moments
+
+Every agentic interface supports three moments of trust:
+
+1. **Agree — before execution**
+   Show intent, plan, permissions, autonomy, and any external or irreversible side
+   effect before execution starts. Never hide consequential choices behind a compact icon.
+2. **See, steer, stop — during execution**
+   Show a concise current action and execution timeline. Keep a visible stop/cancel
+   control, preserve completed work, and expose technical logs behind concise summaries.
+3. **Review — after execution**
+   Preview results, verified facts, citations, diffs, and approval choices. Require
+   explicit acceptance for proposed changes. Provide one-step undo after acceptance.
+
+Safe, reversible actions must be visually distinct from external or irreversible
+actions. The UI must state the difference and require stronger confirmation for
+consequential work.
+
+## 3c. Failure and recovery
+
+Failures are understandable machine events, not playful masking:
+
+- **Cartridge Tilt:** connection or tool timeout. Preserve completed work and offer
+  `Retry Step` or `Inspect Error`.
+- **Loop Trap:** repeated execution. Stop before wasting work and offer
+  `Break Loop` or `Steer Agent`.
+- **Inventory Full:** context or memory capacity reached. Offer `Compact Memory` or
+  `Review Storage`.
+- **Checkpoint Continue:** fatal failure after completed work. Offer
+  `Rewind to Checkpoint` and `Review Completed Work`.
+- **System Overload:** resource or execution limit. Preserve progress and offer
+  `Save Run` or `Adjust Plan`.
+
+Every recovery state must show the real reason for the failure in plain language.
+Preserve completed work across failures. Never use a cartoon or animation as the only
+error signal.
+
+## 3d. Sound and motion
+
+Sound is optional identity, not required product feedback:
+
+- Generate lightweight mechanical and 8-bit sounds only through event-driven Web Audio.
+- Never play sound before user interaction or while the application is silent by choice.
+- Respect mute immediately and use a 0–7 volume scale.
+- Provide startup, button, accepted, approval, working, blocked, recovery, and completed
+  events, but never continuous activity loops or auditory fatigue.
+- Always pair sound with text or a visible state signal.
+
+Motion families are:
+
+- **Hardware:** power depression, switches, knobs, cartridge insertion, and screen activation.
+- **Display:** window opening, navigation, progress, and component state changes.
+- **Agent:** real typing, thinking, troubleshooting, waiting, and completion states.
+
+Motion means the machine is busy. Stillness means the user is in control. Every
+transition needs a named state change and a reduced-motion fallback that preserves
+legibility and completion callbacks.
+
+---
+
 ## 4. Taste — the qualitative layer
 
 - **Premium and timeless over trendy.** No gratuitous gradients, glowing borders,
@@ -332,6 +498,11 @@ Full vocabulary, protocol mappings, and component set:
 | Quantize model output into discrete cells | Render a smooth bar or a raw percentage for a model's certainty |
 | Morph continuously between agent states | Cross-fade between two separate animations |
 | Shimmer a status verb while work is genuinely ongoing | Shimmer content, results or a finished state |
+| Separate the shell from the CRT component system | Turn every component into a physical computer illustration |
+| Keep CRT scanlines and distortion subtle | Make text, code, or controls look or behave like an emulator |
+| Make every hardware control functional | Render decorative buttons or switches that do nothing |
+| Preserve work and offer recovery on failure | Hide the real error behind retro graphics |
+| Treat sound as optional and event-driven | Loop activity audio or play before user interaction |
 
 ---
 
@@ -403,6 +574,45 @@ bug report, it's the quiet signal that if this got missed, others probably did t
 
 When you find something, write down three things or it's worthless in a week: **what
 broke**, **what you expected**, and **a one-line direction for the fix**.
+
+---
+
+## 5b. Retro-glyphy component guideline (checklist for evolving every component)
+
+When evolving existing components in `packages/ui/src/registry/*` one by one into the
+locked PixelDosa vibe, verify every item below:
+
+1. **Token-only Purple & Yellow palette:**
+   - Primary hardware/CTAs use `bg-[var(--highlight)] text-[var(--highlight-foreground)]`.
+   - Active selection, secondary tactile pills, switches, and focus rings use
+     `bg-secondary` / `bg-accent` / `ring-ring` (periwinkle purple).
+   - Agent execution states strictly use `--agent-working`, `--agent-waiting`,
+     `--agent-blocked`, and `--agent-done`. Never hardcode hex, `oklch()`, or `rgba()`.
+2. **Typography & glyphy alignment:**
+   - Display headings and component titles use `font-display` (`Pixelify Sans`).
+   - Hardware labels, step counters, file names, badges, and CLI tags use `font-mono`
+     (`IBM Plex Mono`) with `tabular-nums`.
+   - Interactive body copy and form labels stay crisp in `font-sans`.
+3. **Tactile 3D skeuomorphic hardware geometry:**
+   - Radius derives from `--radius` (`0.5rem` base).
+   - Interactive buttons, tabs, cards, and chips carry crisp borders (`border-border` or
+     `border-foreground`), a subtle top inner specular edge (`inset 0 1px 0`), and a
+     grounded bottom press lip (`0 2px 0` / `0 3px 0`) with `active:translate-y-[1px]`.
+   - Machine hardware surfaces (`.pd-hw-chassis`, `.pd-hw-bezel`, `.pd-hw-key`,
+     `.pd-hw-recess`, `.pd-hw-screw`, `.pd-crt-glass-rim`) provide molded vintage depth
+     derived purely from `--pd-shell-*` tokens without obscuring content.
+4. **Restrained retro personality:**
+   - Preview wells use `.pd-preview-stage` (checkerboard in Mac Paper OS, dot matrix in
+     Phosphor CRT).
+   - Optional hover micro-jiggle (`.pd-retro-jiggle`) applies only to small badges/icons
+     on hover with `motion-reduce:animate-none`.
+   - Progress and uncertainty remain quantized (discrete cells/tiers, never fake
+     continuous percentages).
+5. **Shell isolation & accessibility:**
+   - Every registry component works standalone via `npx shadcn@latest add @pixeldosa/<name>`
+     without importing `PixelDosaMachine` or `SoundProvider`.
+   - Keyboard operable, visible `focus-visible` rings, `44×44px` hit areas where
+     interactive, and `prefers-reduced-motion` fallbacks preserved.
 
 ---
 

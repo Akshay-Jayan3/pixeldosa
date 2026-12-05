@@ -4005,6 +4005,79 @@
       }
     },
     {
+      "name": "failure-recovery",
+      "component": "FailureRecovery",
+      "kind": "component",
+      "access": "free",
+      "title": "Failure Recovery",
+      "description": "Game-inspired agent failure and recovery panel supporting Cartridge Tilt, Loop Trap, Inventory Full, Checkpoint Continue, and System Overload patterns. Always exposes plain-language failure diagnostics, preserved progress summaries, and concrete recovery actions.",
+      "categories": [
+        "ai-assisted",
+        "feedback"
+      ],
+      "import": {
+        "from": "@/components/ui/failure-recovery",
+        "named": "FailureRecovery"
+      },
+      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/failure-recovery.json",
+      "docs": "https://pixeldosa.akshayjayan.com/docs/components/failure-recovery",
+      "element": "section",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "FailureRecovery",
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "enum": [
+              "cartridge-tilt",
+              "loop-trap",
+              "inventory-full",
+              "checkpoint-continue",
+              "system-overload"
+            ],
+            "description": "Game-inspired failure pattern communicating the root problem."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Plain-language technical reason (never hidden behind retro graphics)."
+          },
+          "preservedWork": {
+            "type": "string",
+            "description": "Summary of completed work preserved across the failure."
+          },
+          "primaryLabel": {
+            "type": "string",
+            "description": "Optional override for the primary recovery button label."
+          },
+          "secondaryLabel": {
+            "type": "string",
+            "description": "Optional override for the secondary inspection button label."
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "events": [
+        {
+          "name": "onPrimaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback when the primary recovery action is clicked."
+        },
+        {
+          "name": "onSecondaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback when the secondary action is clicked."
+        }
+      ],
+      "guidance": {
+        "engineering": "Uses a single data-driven pattern map (`FAILURE_PATTERNS`) and expandable inline diagnostics rather than five separate alert components, keeping failure handling uniform and easy to wire to real stream errors.",
+        "motion": "Failure states are user-turn handoffs and hold completely still with zero decorative wobble or shake, preserving calm legibility and `prefers-reduced-motion` parity."
+      }
+    },
+    {
       "name": "faq-section",
       "component": "FaqSection",
       "kind": "block",
@@ -4279,6 +4352,94 @@
       "guidance": {
         "engineering": "Built as a compound-component set sharing React context rather than a single Field component with many props, because form fields have a genuinely variable shape (some have descriptions, some don't; some controls are custom comboboxes, not <input>) and a large prop-driven API would force every consumer through the same limited combinations. FieldControl clones its child instead of rendering its own DOM node specifically so that input+icon or input+button compositions keep their existing layout — a wrapper div would break those. FieldDescription and FieldError register their presence into context via an effect so FieldControl's aria-describedby is always accurate even when a description or error mounts after the control, which happens constantly with async validation.",
         "motion": "No motion. This is a compound primitive other components render inside of, not a state that changes visibly on its own — anything Field itself animated would be inherited (and likely duplicated) by every component built on top of it. Error text appearing or disappearing is the one plausible candidate for a transition; it is left as a plain instantaneous swap here so that a consumer building a specific validation UX (e.g. GhostInput's inline error) chooses its own timing rather than inheriting one that might not fit."
+      }
+    },
+    {
+      "name": "game-dialog",
+      "component": "GameDialog",
+      "kind": "component",
+      "access": "free",
+      "title": "Game Dialog",
+      "description": "Vintage operating-system and RPG-inspired confirmation and milestone panel with a crisp title bar, PixelBot companion, structured message body, and explicit primary/secondary actions. Supports classic OS window and warm quest-banner variants.",
+      "categories": [
+        "overlays",
+        "ai-assisted",
+        "feedback"
+      ],
+      "import": {
+        "from": "@/components/ui/game-dialog",
+        "named": "GameDialog"
+      },
+      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/game-dialog.json",
+      "docs": "https://pixeldosa.akshayjayan.com/docs/components/game-dialog",
+      "element": "section",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "GameDialog",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Window or dialog title shown in the retro title bar."
+          },
+          "message": {
+            "type": "string",
+            "description": "Main prompt or milestone message inside the dialog body."
+          },
+          "badge": {
+            "type": "string",
+            "description": "Optional eyebrow or badge shown next to the title."
+          },
+          "botState": {
+            "enum": [
+              "waiting",
+              "idle",
+              "thinking",
+              "working",
+              "blocked",
+              "wake",
+              "recovering",
+              "completed"
+            ],
+            "description": "PixelBot state displayed alongside the message."
+          },
+          "primaryLabel": {
+            "type": "string",
+            "description": "Primary action button label."
+          },
+          "secondaryLabel": {
+            "type": "string",
+            "description": "Optional secondary action button label."
+          }
+        },
+        "required": [
+          "title",
+          "message"
+        ]
+      },
+      "events": [
+        {
+          "name": "onPrimaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback fired when the primary action is clicked."
+        },
+        {
+          "name": "onSecondaryAction",
+          "required": false,
+          "params": [],
+          "description": "Callback fired when the secondary action or close control is clicked."
+        },
+        {
+          "name": "onClose",
+          "required": false,
+          "params": [],
+          "description": "Optional close button callback in the title bar."
+        }
+      ],
+      "guidance": {
+        "engineering": "Implemented as a composable surface with a semantic `role=\"dialog\"` container and optional close/action callbacks so it works both inline inside dashboards and wrapped inside `OverlayContent` for modal flows.",
+        "motion": "Button press feedback uses `--pd-duration-instant` for subtle mechanical depression; the dialog surface itself enters calmly without bounce or shake, and `PixelBot` holds still for user-turn handoffs."
       }
     },
     {
@@ -8040,6 +8201,78 @@
       }
     },
     {
+      "name": "pixel-bot",
+      "component": "PixelBot",
+      "kind": "component",
+      "access": "free",
+      "title": "Pixel Bot",
+      "description": "A pixel-art CRT robot companion whose face, posture, and motion communicate real agent and machine states (idle, wake, working, thinking, waiting, blocked, recovering, completed). Follows the turn-taking grammar: busy states animate in stepped ticks while user-turn states hold completely still. Supports figure and mark variants in three sizes.",
+      "categories": [
+        "ai-assisted",
+        "feedback",
+        "motion"
+      ],
+      "import": {
+        "from": "@/components/ui/pixel-bot",
+        "named": "PixelBot"
+      },
+      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/pixel-bot.json",
+      "docs": "https://pixeldosa.akshayjayan.com/docs/components/pixel-bot",
+      "element": "span",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "PixelBot",
+        "type": "object",
+        "properties": {
+          "state": {
+            "enum": [
+              "waiting",
+              "idle",
+              "thinking",
+              "working",
+              "blocked",
+              "wake",
+              "recovering",
+              "completed"
+            ],
+            "description": "Real machine or agent execution state driving the robot's face and posture."
+          },
+          "variant": {
+            "enum": [
+              "figure",
+              "mark"
+            ],
+            "description": "Render only the CRT head mark (for headers, badges, and compact rows)."
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional custom status label overriding the state's default short label."
+          },
+          "showMessage": {
+            "type": "boolean",
+            "description": "Optional speech line shown beneath or beside the label."
+          },
+          "hideLabel": {
+            "type": "boolean",
+            "description": "Hide the text label beside the sprite (keeps accessible aria-label)."
+          },
+          "announce": {
+            "type": "boolean",
+            "description": "Announce state transitions politely via an aria-live region."
+          },
+          "still": {
+            "type": "boolean",
+            "description": "Hold all machine-turn motion still."
+          }
+        }
+      },
+      "events": [],
+      "guidance": {
+        "engineering": "Built as a crisp pixel-grid SVG sprite driven by semantic CSS variables rather than external sprite sheets or raster GIFs, so light/dark theming, arbitrary sizing, and zero-network installation via shadcn work automatically.",
+        "motion": "Machine-turn states (`wake`, `working`, `thinking`, `recovering`) apply a two-step vertical tick using `--pd-duration-slow` so activity is unmistakable; user-turn states (`idle`, `waiting`, `blocked`, `completed`) hold completely still. Under `prefers-reduced-motion: reduce`, stepped animation stops while each state's distinct face and badge remain readable."
+      }
+    },
+    {
       "name": "pricing-section",
       "component": "PricingSection",
       "kind": "block",
@@ -9647,6 +9880,90 @@
       "guidance": {
         "engineering": "Uses Radix Dropdown Menu rather than hand-rolled menu roles, pointer dismissal, and focus management: this preserves arrow-key navigation, typeahead, Escape handling, focus restoration, and collision-aware placement for the secondary actions. The primary action remains an independent native button, so its click behavior and form semantics do not depend on opening the menu. CVA owns the variant and size matrix and exports splitButtonVariants for consumer extension; semantic classes keep colors theme-driven, while the separate icon trigger has its own accessible name.",
         "motion": "Menu content appears without an entrance animation so focus movement and action availability remain the motion; adding a decorative menu transition would add little orientation value for this compact control. Button color feedback uses the generated instant duration and standard easing tokens. The loading indicator rotates only to communicate ongoing work and becomes static under prefers-reduced-motion; the button remains mounted, disabled, and marked busy so progress is still conveyed without animation."
+      }
+    },
+    {
+      "name": "stepped-progress",
+      "component": "SteppedProgress",
+      "kind": "component",
+      "access": "free",
+      "title": "Stepped Progress",
+      "description": "Quantized segmented progress meter and discrete checkpoint trail for multi-step agent runs. Expresses progress in countable blocks and milestone nodes rather than smooth percentages, pairing tabular counters with optional step checklists.",
+      "categories": [
+        "ai-assisted",
+        "feedback",
+        "motion"
+      ],
+      "import": {
+        "from": "@/components/ui/stepped-progress",
+        "named": "SteppedProgress"
+      },
+      "install": "npx shadcn@latest add https://pixeldosa.akshayjayan.com/r/stepped-progress.json",
+      "docs": "https://pixeldosa.akshayjayan.com/docs/components/stepped-progress",
+      "element": "div",
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "SteppedProgress",
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "Number of completed steps/segments."
+          },
+          "total": {
+            "type": "number",
+            "description": "Total number of discrete segments (e.g. 5, 8, 10, 12)."
+          },
+          "label": {
+            "type": "string",
+            "description": "Current stage heading shown above the meter."
+          },
+          "meta": {
+            "type": "string",
+            "description": "Optional right-hand estimate or ratio text (uses tabular-nums)."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SteppedProgressStep"
+            },
+            "description": "Optional discrete steps rendered either as a checklist or checkpoint nodes."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "$defs": {
+          "SteppedProgressStep": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "done",
+                  "pending",
+                  "blocked",
+                  "active"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "status"
+            ]
+          }
+        }
+      },
+      "events": [],
+      "guidance": {
+        "engineering": "Built as a CSS Grid of discrete cells with native `role=\"progressbar\"` ARIA attributes rather than an HTML `<progress>` element, giving both quantized segment geometry and clean token styling across light and dark modes.",
+        "motion": "Only the active frontier cell pulses gently in opacity (`pd-cell-pulse-opacity`) while `tone=\"working\"`; completed, blocked, and waiting states hold still. Under `prefers-reduced-motion: reduce`, cell color changes communicate progress without pulse animation."
       }
     },
     {

@@ -1,0 +1,33 @@
+---
+title: Game Dialog
+description: Vintage operating-system and RPG-inspired milestone panel with a PixelBot companion and tactile actions.
+---
+
+## Usage
+
+```tsx
+import { GameDialog } from "@/components/ui/game-dialog";
+
+<GameDialog
+  title="Great!"
+  botState="completed"
+  message="Your landing page is ready."
+  primaryLabel="View Result"
+  onPrimaryAction={() => openResult()}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | — | Window or dialog title in the top bar. |
+| `message` | `string` | — | Concise prompt or milestone summary. |
+| `variant` | `"os" \| "quest"` | `"os"` | Classic OS window or warm quest-banner surface. |
+| `badge` | `string` | — | Optional short badge in the title bar. |
+| `botState` | `PixelBotState` | `"completed"` | State passed to the inline `PixelBot`. |
+| `primaryLabel` | `string` | `"View Result"` | Primary action button text. |
+| `secondaryLabel` | `string` | — | Optional secondary action button text. |
+| `onPrimaryAction` | `() => void` | — | Primary action click handler. |
+| `onSecondaryAction` | `() => void` | — | Secondary action click handler. |
+| `onClose` | `() => void` | — | Renders a close button in the title bar when provided. |

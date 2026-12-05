@@ -63,7 +63,10 @@ function AIContextSurface({
   if (!hasContent) return null;
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div
+      data-slot="ai-context-surface"
+      className={cn("flex flex-col gap-1.5", className)}
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -99,7 +102,7 @@ function AIContextSurface({
         )}
       >
         <div className="min-h-0">
-          <div className="flex flex-col gap-2 rounded-md border bg-muted p-3 text-sm">
+          <div className="flex flex-col gap-2 rounded-md border border-foreground/25 bg-muted p-3 text-sm shadow-[0_2px_0_0_var(--border)]">
             {explanation ? <p className="text-foreground">{explanation}</p> : null}
 
             {sources && sources.length > 0 ? (

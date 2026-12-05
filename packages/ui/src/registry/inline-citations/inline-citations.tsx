@@ -48,7 +48,7 @@ function CitedText({ sources, showReferences = true, headingLevel = 4, className
   const headingId = React.useId();
   return (
     <CitationsContext.Provider value={{ sources }}>
-      <div className={cn("flex flex-col gap-4", className)} {...props}>
+      <div data-slot="inline-citations" className={cn("flex flex-col gap-4", className)} {...props}>
         <div className="text-sm leading-relaxed text-foreground">{children}</div>
         {showReferences && sources.length > 0 ? (
           <section aria-labelledby={headingId} className="flex flex-col gap-1.5 border-t pt-3">

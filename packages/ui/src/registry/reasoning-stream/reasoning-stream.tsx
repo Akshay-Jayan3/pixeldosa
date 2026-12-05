@@ -104,7 +104,7 @@ function ReasoningStream({
   const showTicker = isStreaming && !expanded;
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)} {...props}>
+    <div data-slot="reasoning-stream" className={cn("flex flex-col gap-1.5", className)} {...props}>
       <button
         type="button"
         aria-expanded={expanded}
@@ -154,7 +154,7 @@ function ReasoningStream({
         )}
       >
         <div className="min-h-0">
-          <div className="relative rounded-md border bg-muted">
+          <div className="relative rounded-md border border-foreground/25 bg-muted shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_65%,transparent),0_2px_0_0_var(--border)]">
             <div
               ref={scrollRef}
               onScroll={onScroll}

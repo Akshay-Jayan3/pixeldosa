@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "game-dialog",
+  "title": "Game Dialog",
+  "description": "Vintage operating-system and RPG-inspired confirmation and milestone panel with a crisp title bar, PixelBot companion, structured message body, and explicit primary/secondary actions. Supports classic OS window and warm quest-banner variants.",
+  "type": "registry:ui",
+  "categories": ["overlays", "ai-assisted", "feedback"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@pixeldosa/pixeldosa-theme", "@pixeldosa/pixel-bot"],
+  "files": [
+    {
+      "path": "../../packages/ui/src/registry/game-dialog/game-dialog.tsx",
+      "target": "components/ui/game-dialog.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Use for clear agent milestone handoffs or opt-in Game UI notifications. For modal focus-trapping overlays, pair inside `OverlayContent`.",
+  "meta": {
+    "engineeringNotes": "Implemented as a composable surface with a semantic `role=\"dialog\"` container and optional close/action callbacks so it works both inline inside dashboards and wrapped inside `OverlayContent` for modal flows.",
+    "motionNotes": "Button press feedback uses `--pd-duration-instant` for subtle mechanical depression; the dialog surface itself enters calmly without bounce or shake, and `PixelBot` holds still for user-turn handoffs."
+  }
+}

@@ -67,6 +67,7 @@ function Message({
 
   return (
     <article
+      data-slot="message"
       aria-label={isUser ? "You said" : typeof author === "string" ? `${author} said` : "Assistant said"}
       aria-busy={streaming || undefined}
       data-role={role}
@@ -87,7 +88,8 @@ function Message({
         <div
           className={cn(
             "flex min-w-0 flex-col gap-3",
-            isUser && "rounded-2xl rounded-br-md bg-muted px-3.5 py-2.5 text-foreground",
+            isUser && "rounded-lg border border-foreground/25 bg-muted px-3.5 py-2.5 text-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_65%,transparent),0_2px_0_0_var(--border)]",
+            !isUser && "border-l-2 border-agent-working/40 pl-3",
             status === "failed" && !isUser && "opacity-80"
           )}
         >

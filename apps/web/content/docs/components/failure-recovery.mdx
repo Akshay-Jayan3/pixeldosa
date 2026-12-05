@@ -1,0 +1,29 @@
+---
+title: Failure Recovery
+description: Game-inspired agent failure cards that preserve completed work, explain the real error, and offer clear recovery paths.
+---
+
+## Usage
+
+```tsx
+import { FailureRecovery } from "@/components/ui/failure-recovery";
+
+<FailureRecovery
+  pattern="cartridge-tilt"
+  reason="Tool request timed out after 15s."
+  onPrimaryAction={() => retryStep()}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pattern` | `"cartridge-tilt" \| "loop-trap" \| "inventory-full" \| "checkpoint-continue" \| "system-overload"` | — | Named machine failure pattern. |
+| `reason` | `string` | Pattern default | Real plain-language cause shown inside expandable details. |
+| `preservedWork` | `string` | Default summary | Summary of work kept safe across the failure. |
+| `severity` | `"blocked" \| "warning"` | Pattern-derived | Border and heading emphasis token. |
+| `primaryLabel` | `string` | Pattern default | Overrides the primary recovery button label. |
+| `secondaryLabel` | `string` | Pattern default | Overrides the secondary inspection button label. |
+| `onPrimaryAction` | `() => void` | — | Callback for the primary recovery action. |
+| `onSecondaryAction` | `() => void` | Toggles details | Callback for the secondary action. |

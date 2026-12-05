@@ -223,7 +223,7 @@ const SmartField = React.forwardRef<HTMLInputElement, SmartFieldProps>(function 
   const showUndo = status === "accepted";
 
   return (
-    <div className={cn("relative flex flex-col gap-2", wrapperClassName)}>
+    <div data-slot="smart-field" className={cn("relative flex flex-col gap-2", wrapperClassName)}>
       <div className="relative">
         <input
           ref={inputRef}
@@ -233,7 +233,7 @@ const SmartField = React.forwardRef<HTMLInputElement, SmartFieldProps>(function 
           onChange={handleChange}
           data-state={status === "proposed" ? "proposed" : undefined}
           className={cn(
-            "h-9 w-full rounded-md border border-input bg-background px-3 pr-9 text-sm text-foreground outline-none",
+            "h-9 w-full rounded-md border border-input bg-background px-3 pr-9 text-sm text-foreground shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--foreground)_8%,transparent)] outline-none",
             "placeholder:text-muted-foreground",
             "focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:border-ring",
             "disabled:pointer-events-none disabled:opacity-50",

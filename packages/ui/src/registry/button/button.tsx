@@ -27,13 +27,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        default:
+          "border border-foreground bg-primary text-primary-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_28%,transparent),0_2px_0_0_var(--border)] hover:bg-primary/90 active:translate-y-[1px] active:shadow-none motion-reduce:active:translate-y-0",
+        hardware:
+          "border border-foreground bg-[var(--highlight)] text-[var(--highlight-foreground)] shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_65%,white),0_3px_0_0_var(--foreground)] hover:brightness-95 active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--foreground)] motion-reduce:active:translate-y-0",
+        secondary:
+          "border border-border bg-secondary text-secondary-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_75%,white),0_2px_0_0_var(--border)] hover:bg-secondary/80 active:translate-y-[1px] active:shadow-none motion-reduce:active:translate-y-0",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_75%,white),0_2px_0_0_var(--border)] hover:bg-accent hover:text-accent-foreground active:translate-y-[1px] active:shadow-none motion-reduce:active:translate-y-0",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40",
+          "border border-destructive bg-destructive text-destructive-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_35%,white),0_2px_0_0_var(--border)] hover:bg-destructive/90 focus-visible:ring-destructive/40 active:translate-y-[1px] active:shadow-none motion-reduce:active:translate-y-0",
         link: "text-primary underline-offset-4 hover:underline active:scale-100",
       },
       size: {

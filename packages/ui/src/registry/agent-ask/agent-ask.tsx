@@ -73,12 +73,17 @@ function AgentAsk({
 
   return (
     <form
+      data-slot="agent-ask"
       aria-labelledby={headingId}
       onSubmit={(event) => {
         event.preventDefault();
         if (complete) onRespond(values);
       }}
-      className={cn("flex flex-col gap-4 rounded-lg border bg-card p-4", className)}
+      className={cn(
+        "flex flex-col gap-4 rounded-lg border border-foreground/35 bg-card p-4",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
       {...props}
     >
       <div className="flex flex-col gap-1.5">
@@ -211,7 +216,7 @@ function AgentAsk({
         <button
           type="submit"
           disabled={!complete}
-          className="relative rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground outline-none transition-colors duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] motion-reduce:transition-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
+          className="relative rounded-md border border-foreground/40 bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-[0_2px_0_0_var(--border)] outline-none transition-[color,background-color,transform,box-shadow] duration-[var(--pd-duration-instant)] ease-[var(--pd-ease-standard)] after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] motion-reduce:transition-none hover:bg-primary/90 active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
         >
           {submitLabel}
         </button>

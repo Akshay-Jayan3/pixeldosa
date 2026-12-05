@@ -34,6 +34,8 @@ export type ColorToken =
   | "muted-foreground"
   | "accent"
   | "accent-foreground"
+  | "highlight"
+  | "highlight-foreground"
   | "destructive"
   | "destructive-foreground"
   | "border"
@@ -65,99 +67,88 @@ export type AgentToken =
 export type ColorScale = Record<ColorToken, string>;
 
 /**
- * Ink on paper. Light is the default: a warm off-white page, near-black ink, and a
- * pencil grey for secondary text. The look is a sketchbook, not a glowing screen.
- * Neutral values were chosen 2026-09-16 from the hand-drawn character study, where
- * they were set as sRGB and converted:
- * light — paper #f7f7f3, card #fdfdfb, ink #1c1d1f, pencil #5f6166, wash #efeee8,
- * rule #e2e1db; dark — ground #151614, card #1d1e1c, ink #ecebe6, pencil #a3a29b,
- * wash #282926, rule #30312e.
+ * Warm manual paper (light) and deep phosphor CRT (dark).
+ * Neutral contrast stays ≥4.5:1 for secondary text and ≥14:1 for primary ink
+ * in both modes so code, controls, and docs remain crisp inside or outside the CRT.
  *
- * Measured text contrast: ink on paper 15.7:1 (light) / 15.2:1 (dark); pencil on paper,
- * card and wash stays between 5.3:1 and 7.1:1 in both themes.
- *
- * Values are OKLCH so lightness steps stay perceptually even between the two themes.
+ * Values are OKLCH so lightness steps stay perceptually even between modes.
  */
 export const colorsLight: ColorScale = {
-  background: "oklch(0.975 0.005 106)",
-  foreground: "oklch(0.231 0.004 264)",
-  card: "oklch(0.993 0.003 106)",
-  "card-foreground": "oklch(0.231 0.004 264)",
-  popover: "oklch(0.993 0.003 106)",
-  "popover-foreground": "oklch(0.231 0.004 264)",
-  "illustration-lilac": "oklch(0.88 0.055 305)",
-  "illustration-peach": "oklch(0.89 0.055 42)",
-  "illustration-butter": "oklch(0.92 0.065 92)",
-  primary: "oklch(0.231 0.004 264)",
-  "primary-foreground": "oklch(0.993 0.003 106)",
-  secondary: "oklch(0.948 0.008 99)",
-  "secondary-foreground": "oklch(0.231 0.004 264)",
-  muted: "oklch(0.948 0.008 99)",
-  // Pencil sits on the wash (badges, kbd hints, code chips) as often as on the paper, so
-  // it is set to clear 4.5:1 on both: 5.3 on the wash, 5.8 on the paper.
-  "muted-foreground": "oklch(0.493 0.008 268)",
-  accent: "oklch(0.948 0.008 99)",
-  "accent-foreground": "oklch(0.231 0.004 264)",
-  // Darker than the dark theme's red on purpose: destructive is used both as text on paper
-  // ("High risk", field errors) and as a fill under light text.
-  destructive: "oklch(0.55 0.22 27)",
+  background: "oklch(0.962 0.015 84)",
+  foreground: "oklch(0.208 0.016 268)",
+  card: "oklch(0.986 0.008 86)",
+  "card-foreground": "oklch(0.208 0.016 268)",
+  popover: "oklch(0.986 0.008 86)",
+  "popover-foreground": "oklch(0.208 0.016 268)",
+  "illustration-lilac": "oklch(0.71 0.145 284)",
+  "illustration-peach": "oklch(0.84 0.145 84)",
+  "illustration-butter": "oklch(0.92 0.065 86)",
+  primary: "oklch(0.208 0.016 268)",
+  "primary-foreground": "oklch(0.986 0.008 86)",
+  secondary: "oklch(0.925 0.022 282)",
+  "secondary-foreground": "oklch(0.208 0.016 268)",
+  muted: "oklch(0.928 0.016 84)",
+  "muted-foreground": "oklch(0.455 0.018 268)",
+  "accent": "oklch(0.895 0.055 284)",
+  "accent-foreground": "oklch(0.208 0.016 268)",
+  highlight: "oklch(0.875 0.165 94)",
+  "highlight-foreground": "oklch(0.208 0.016 268)",
+  destructive: "oklch(0.55 0.21 26)",
   "destructive-foreground": "oklch(0.985 0.005 24)",
-  border: "oklch(0.909 0.008 99)",
-  input: "oklch(0.850 0.011 101)",
-  ring: "oklch(0.493 0.008 268)",
-  "agent-working": "oklch(0.506 0.182 265)",
-  "agent-working-soft": "oklch(0.937 0.024 268)",
-  "agent-waiting": "oklch(0.532 0.137 50)",
-  "agent-waiting-soft": "oklch(0.949 0.031 71)",
-  "agent-blocked": "oklch(0.523 0.171 28)",
-  "agent-blocked-soft": "oklch(0.932 0.028 26)",
-  "agent-done": "oklch(0.516 0.119 149)",
-  "agent-done-soft": "oklch(0.942 0.025 149)",
+  border: "oklch(0.795 0.020 82)",
+  input: "oklch(0.745 0.022 82)",
+  ring: "oklch(0.62 0.155 284)",
+  "agent-working": "oklch(0.545 0.175 262)",
+  "agent-working-soft": "oklch(0.935 0.032 262)",
+  "agent-waiting": "oklch(0.545 0.140 88)",
+  "agent-waiting-soft": "oklch(0.955 0.060 94)",
+  "agent-blocked": "oklch(0.535 0.180 26)",
+  "agent-blocked-soft": "oklch(0.934 0.032 26)",
+  "agent-done": "oklch(0.525 0.125 154)",
+  "agent-done-soft": "oklch(0.938 0.042 154)",
 };
 
 export const colorsDark: ColorScale = {
-  background: "oklch(0.166 0.004 129)",
-  foreground: "oklch(0.939 0.007 97)",
-  card: "oklch(0.203 0.004 129)",
-  "card-foreground": "oklch(0.939 0.007 97)",
-  popover: "oklch(0.203 0.004 129)",
-  "popover-foreground": "oklch(0.939 0.007 97)",
-  "illustration-lilac": "oklch(0.32 0.033 305)",
-  "illustration-peach": "oklch(0.33 0.033 42)",
-  "illustration-butter": "oklch(0.35 0.038 92)",
-  primary: "oklch(0.939 0.007 97)",
-  "primary-foreground": "oklch(0.166 0.004 129)",
-  secondary: "oklch(0.245 0.006 122)",
-  "secondary-foreground": "oklch(0.939 0.007 97)",
-  muted: "oklch(0.245 0.006 122)",
-  "muted-foreground": "oklch(0.711 0.010 100)",
-  accent: "oklch(0.251 0.006 122)",
-  "accent-foreground": "oklch(0.939 0.007 97)",
-  // Bright enough to read as text on the dark ground…
-  destructive: "oklch(0.653 0.184 24)",
-  // …which makes light text on it fail (3.3:1), so destructive fills carry dark text in
-  // dark mode. One red can't serve both roles with light text on this ground.
+  background: "oklch(0.165 0.018 228)",
+  foreground: "oklch(0.948 0.010 90)",
+  card: "oklch(0.208 0.020 228)",
+  "card-foreground": "oklch(0.948 0.010 90)",
+  popover: "oklch(0.208 0.020 228)",
+  "popover-foreground": "oklch(0.948 0.010 90)",
+  "illustration-lilac": "oklch(0.62 0.13 284)",
+  "illustration-peach": "oklch(0.76 0.135 82)",
+  "illustration-butter": "oklch(0.36 0.045 86)",
+  primary: "oklch(0.948 0.010 90)",
+  "primary-foreground": "oklch(0.165 0.018 228)",
+  secondary: "oklch(0.265 0.028 262)",
+  "secondary-foreground": "oklch(0.948 0.010 90)",
+  muted: "oklch(0.248 0.020 228)",
+  "muted-foreground": "oklch(0.745 0.018 210)",
+  accent: "oklch(0.305 0.065 284)",
+  "accent-foreground": "oklch(0.948 0.010 90)",
+  highlight: "oklch(0.865 0.165 94)",
+  "highlight-foreground": "oklch(0.185 0.018 268)",
+  destructive: "oklch(0.658 0.185 25)",
   "destructive-foreground": "oklch(0.16 0.02 24)",
-  border: "oklch(0.278 0.005 122)",
-  input: "oklch(0.336 0.007 118)",
-  ring: "oklch(0.68 0.010 100)",
-  "agent-working": "oklch(0.731 0.122 267)",
-  "agent-working-soft": "oklch(0.289 0.052 266)",
-  "agent-waiting": "oklch(0.779 0.127 63)",
-  "agent-waiting-soft": "oklch(0.299 0.038 69)",
-  "agent-blocked": "oklch(0.712 0.147 26)",
-  "agent-blocked-soft": "oklch(0.287 0.042 25)",
-  "agent-done": "oklch(0.761 0.131 152)",
-  "agent-done-soft": "oklch(0.296 0.043 152)",
+  border: "oklch(0.345 0.026 226)",
+  input: "oklch(0.395 0.028 226)",
+  ring: "oklch(0.71 0.145 284)",
+  "agent-working": "oklch(0.68 0.145 258)",
+  "agent-working-soft": "oklch(0.275 0.055 258)",
+  "agent-waiting": "oklch(0.855 0.155 94)",
+  "agent-waiting-soft": "oklch(0.305 0.052 92)",
+  "agent-blocked": "oklch(0.69 0.155 26)",
+  "agent-blocked-soft": "oklch(0.285 0.048 26)",
+  "agent-done": "oklch(0.73 0.125 156)",
+  "agent-done-soft": "oklch(0.285 0.045 156)",
 };
 
 /**
- * Radius scale. `base` is intentionally larger than the shadcn default (0.5rem) —
- * softer corners are part of the identity, and every other step derives from it so
- * a single change re-proportions the system.
+ * Radius scale. Tighter hardware geometry (`0.5rem` base) keeps buttons, cards and
+ * inputs tactile and crisp without feeling overly rounded.
  */
 export const radius = {
-  base: "0.75rem",
+  base: "0.5rem",
   sm: "calc(var(--radius) - 4px)",
   md: "calc(var(--radius) - 2px)",
   lg: "var(--radius)",

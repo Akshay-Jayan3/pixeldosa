@@ -23,16 +23,16 @@ type ExamplePreviewProps = {
    */
   preview: React.ReactNode;
   source: string | null;
+  /** Fill the available desktop workspace height rather than stopping at content height. */
+  fillHeight?: boolean;
 };
 
 /**
- * Inline Preview/Code tabs for a single example — the shared pattern most
- * component-library docs use (shadcn/ui, AI Elements) instead of forcing a
- * click-through to a second page just to read the code. Most PixelDosa
- * components only have one example, which made the old "click the card to
- * see its own code" route pure friction.
+ * Preview/Code tabs for a single example. Component docs place this panel in
+ * the right workspace rail so the example stays beside the guidance while the
+ * reader explores installation, props, and design notes.
  */
-export function ExamplePreview({ title, preview, source }: ExamplePreviewProps) {
+export function ExamplePreview({ title, preview, source, fillHeight = false }: ExamplePreviewProps) {
   const [tab, setTab] = React.useState<Tab>("preview");
   const id = React.useId();
   const tabRefs = React.useRef<Record<Tab, HTMLButtonElement | null>>({
@@ -46,6 +46,7 @@ export function ExamplePreview({ title, preview, source }: ExamplePreviewProps) 
   // Arrow keys move between tabs, which is what `role="tablist"` promises a
   // screen reader user. Without this the roles would be a lie.
   const onKeyDown = (event: React.KeyboardEvent) => {
+    if (!source) return;
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (step === 0) return;
 
@@ -56,56 +57,61 @@ export function ExamplePreview({ title, preview, source }: ExamplePreviewProps) 
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
-      <div className="flex items-center justify-between gap-3 border-b px-4">
-        {source ? (
-          <div
-            role="tablist"
-            aria-label={title ? `${title} view` : "Example view"}
-            onKeyDown={onKeyDown}
-            className="flex items-center gap-4 text-sm"
-          >
-            {TABS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                role="tab"
-                id={tabId(value)}
-                aria-selected={tab === value}
-                aria-controls={panelId}
-                tabIndex={tab === value ? 0 : -1}
-                ref={(node) => {
-                  tabRefs.current[value] = node;
-                }}
-                onClick={() => setTab(value)}
-                className={cn(
-                  "-mb-px border-b-2 py-2.5 font-medium capitalize transition-colors duration-[var(--pd-duration-instant)]",
-                  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
-                  tab === value
-                    ? "border-b-foreground text-foreground"
-                    : "border-b-transparent text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span aria-hidden="true" />
-        )}
+    <div className={cn("overflow-hidden rounded-xl border-2 border-foreground/25 bg-card shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,white),0_4px_0_0_var(--border)]", fillHeight && "xl:flex xl:h-full xl:min-h-0 xl:flex-col")}>
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-foreground/20 bg-muted/40 px-3">
+        <div
+          role="tablist"
+          aria-label={title ? `${title} view` : "Example view"}
+          onKeyDown={onKeyDown}
+          className="flex items-center gap-1 py-2 text-xs"
+        >
+          {TABS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              id={tabId(value)}
+              aria-selected={tab === value}
+              aria-controls={panelId}
+              tabIndex={tab === value ? 0 : -1}
+              disabled={value === "code" && !source}
+              ref={(node) => {
+                tabRefs.current[value] = node;
+              }}
+              onClick={() => setTab(value)}
+              className={cn(
+                "relative -mb-[1px] rounded-t-md border border-b-0 px-3 py-2 font-medium capitalize transition-[color,background-color,transform,box-shadow] duration-[var(--pd-duration-instant)]",
+                "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-40",
+                tab === value
+                  ? "border-foreground/30 bg-card text-foreground shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_75%,white),0_2px_0_0_var(--border)]"
+                  : "border-transparent bg-transparent text-muted-foreground hover:bg-background/70 hover:text-foreground"
+              )}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
 
         {title ? (
           <span className="truncate py-2.5 text-xs text-muted-foreground">{title}</span>
         ) : null}
       </div>
 
-      <div id={panelId} role="tabpanel" aria-labelledby={tabId(tab)} tabIndex={-1}>
+      <div
+        id={panelId}
+        role="tabpanel"
+        aria-labelledby={tabId(tab)}
+        tabIndex={-1}
+        className={cn(fillHeight && "xl:flex xl:min-h-0 xl:flex-1 xl:flex-col")}
+      >
         {tab === "preview" ? (
-          <div className="flex min-h-56 items-center justify-center overflow-hidden p-8">
+          <div className={cn("pd-preview-stage flex min-h-64 items-center justify-center overflow-auto p-6 sm:p-8", fillHeight && "xl:h-full xl:min-h-0 xl:flex-1")}>
             {preview}
           </div>
+        ) : source ? (
+          <CodeBlock code={source} fillHeight={fillHeight} className="rounded-none border-0" />
         ) : (
-          <CodeBlock code={source ?? ""} className="rounded-none border-0" />
+          <p className="p-5 text-sm text-muted-foreground">Code is not available for this example yet.</p>
         )}
       </div>
     </div>

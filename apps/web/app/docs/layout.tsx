@@ -63,14 +63,10 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
   }).filter((group) => group.categories.length > 0 || group.items.length > 0 || group.emptyMessage);
 
   return (
-    <div className="flex">
-      <aside aria-label="Docs sidebar" className="hidden w-52 shrink-0 border-r border-border md:block">
-        <nav aria-label="Docs" className="sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto p-3">
-          <DocsSidebarNav groups={groups} />
-        </nav>
-      </aside>
+    <div className="flex min-h-full items-start gap-3 p-3 lg:gap-4">
+      <DocsSidebarNav groups={groups} />
 
-      <main className="min-w-0 flex-1 px-4 py-10 sm:px-6 lg:px-10">{children}</main>
+      <main className="pd-neu-panel min-h-[calc(100dvh-8rem)] min-w-0 flex-1 rounded-xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
     </div>
   );
 }

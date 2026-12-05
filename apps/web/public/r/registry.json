@@ -4292,6 +4292,90 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "failure-recovery",
+      "title": "Failure Recovery",
+      "description": "Game-inspired agent failure and recovery panel supporting Cartridge Tilt, Loop Trap, Inventory Full, Checkpoint Continue, and System Overload patterns. Always exposes plain-language failure diagnostics, preserved progress summaries, and concrete recovery actions.",
+      "type": "registry:ui",
+      "categories": [
+        "ai-assisted",
+        "feedback"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@pixeldosa/pixeldosa-theme",
+        "@pixeldosa/pixel-bot"
+      ],
+      "files": [
+        {
+          "path": "../../packages/ui/src/registry/failure-recovery/failure-recovery.tsx",
+          "target": "components/ui/failure-recovery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Always pass a real plain-language `reason` and accurate `preservedWork` summary. Never hide technical root causes behind the pattern title.",
+      "meta": {
+        "engineeringNotes": "Uses a single data-driven pattern map (`FAILURE_PATTERNS`) and expandable inline diagnostics rather than five separate alert components, keeping failure handling uniform and easy to wire to real stream errors.",
+        "motionNotes": "Failure states are user-turn handoffs and hold completely still with zero decorative wobble or shake, preserving calm legibility and `prefers-reduced-motion` parity.",
+        "schema": {
+          "component": "FailureRecovery",
+          "element": "section",
+          "props": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "FailureRecovery",
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "enum": [
+                  "cartridge-tilt",
+                  "loop-trap",
+                  "inventory-full",
+                  "checkpoint-continue",
+                  "system-overload"
+                ],
+                "description": "Game-inspired failure pattern communicating the root problem."
+              },
+              "reason": {
+                "type": "string",
+                "description": "Plain-language technical reason (never hidden behind retro graphics)."
+              },
+              "preservedWork": {
+                "type": "string",
+                "description": "Summary of completed work preserved across the failure."
+              },
+              "primaryLabel": {
+                "type": "string",
+                "description": "Optional override for the primary recovery button label."
+              },
+              "secondaryLabel": {
+                "type": "string",
+                "description": "Optional override for the secondary inspection button label."
+              }
+            },
+            "required": [
+              "pattern"
+            ]
+          },
+          "events": [
+            {
+              "name": "onPrimaryAction",
+              "required": false,
+              "params": [],
+              "description": "Callback when the primary recovery action is clicked."
+            },
+            {
+              "name": "onSecondaryAction",
+              "required": false,
+              "params": [],
+              "description": "Callback when the secondary action is clicked."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "faq-section",
       "title": "FAQ Section",
       "description": "A page section for answering common product or purchase questions in native disclosure rows. It accepts a title, optional introduction, and question items with stable ids and React-node answers. Use it to make secondary details available without overwhelming the page; keep high-stakes terms and essential pricing information visible elsewhere rather than hiding them only inside disclosures.",
@@ -4596,6 +4680,105 @@
             }
           },
           "events": []
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "game-dialog",
+      "title": "Game Dialog",
+      "description": "Vintage operating-system and RPG-inspired confirmation and milestone panel with a crisp title bar, PixelBot companion, structured message body, and explicit primary/secondary actions. Supports classic OS window and warm quest-banner variants.",
+      "type": "registry:ui",
+      "categories": [
+        "overlays",
+        "ai-assisted",
+        "feedback"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@pixeldosa/pixeldosa-theme",
+        "@pixeldosa/pixel-bot"
+      ],
+      "files": [
+        {
+          "path": "../../packages/ui/src/registry/game-dialog/game-dialog.tsx",
+          "target": "components/ui/game-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Use for clear agent milestone handoffs or opt-in Game UI notifications. For modal focus-trapping overlays, pair inside `OverlayContent`.",
+      "meta": {
+        "engineeringNotes": "Implemented as a composable surface with a semantic `role=\"dialog\"` container and optional close/action callbacks so it works both inline inside dashboards and wrapped inside `OverlayContent` for modal flows.",
+        "motionNotes": "Button press feedback uses `--pd-duration-instant` for subtle mechanical depression; the dialog surface itself enters calmly without bounce or shake, and `PixelBot` holds still for user-turn handoffs.",
+        "schema": {
+          "component": "GameDialog",
+          "element": "section",
+          "props": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "GameDialog",
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Window or dialog title shown in the retro title bar."
+              },
+              "message": {
+                "type": "string",
+                "description": "Main prompt or milestone message inside the dialog body."
+              },
+              "badge": {
+                "type": "string",
+                "description": "Optional eyebrow or badge shown next to the title."
+              },
+              "botState": {
+                "enum": [
+                  "waiting",
+                  "idle",
+                  "thinking",
+                  "working",
+                  "blocked",
+                  "wake",
+                  "recovering",
+                  "completed"
+                ],
+                "description": "PixelBot state displayed alongside the message."
+              },
+              "primaryLabel": {
+                "type": "string",
+                "description": "Primary action button label."
+              },
+              "secondaryLabel": {
+                "type": "string",
+                "description": "Optional secondary action button label."
+              }
+            },
+            "required": [
+              "title",
+              "message"
+            ]
+          },
+          "events": [
+            {
+              "name": "onPrimaryAction",
+              "required": false,
+              "params": [],
+              "description": "Callback fired when the primary action is clicked."
+            },
+            {
+              "name": "onSecondaryAction",
+              "required": false,
+              "params": [],
+              "description": "Callback fired when the secondary action or close control is clicked."
+            },
+            {
+              "name": "onClose",
+              "required": false,
+              "params": [],
+              "description": "Optional close button callback in the title bar."
+            }
+          ]
         }
       }
     },
@@ -8486,6 +8669,88 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pixel-bot",
+      "title": "Pixel Bot",
+      "description": "A pixel-art CRT robot companion whose face, posture, and motion communicate real agent and machine states (idle, wake, working, thinking, waiting, blocked, recovering, completed). Follows the turn-taking grammar: busy states animate in stepped ticks while user-turn states hold completely still. Supports figure and mark variants in three sizes.",
+      "type": "registry:ui",
+      "categories": [
+        "ai-assisted",
+        "feedback",
+        "motion"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@pixeldosa/pixeldosa-theme"
+      ],
+      "files": [
+        {
+          "path": "../../packages/ui/src/registry/pixel-bot/pixel-bot.tsx",
+          "target": "components/ui/pixel-bot.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Pass the actual run state to `state` rather than decorative moods. Pair with visible status text or set `showMessage` so colour and sprite shape are never the sole signal.",
+      "meta": {
+        "engineeringNotes": "Built as a crisp pixel-grid SVG sprite driven by semantic CSS variables rather than external sprite sheets or raster GIFs, so light/dark theming, arbitrary sizing, and zero-network installation via shadcn work automatically.",
+        "motionNotes": "Machine-turn states (`wake`, `working`, `thinking`, `recovering`) apply a two-step vertical tick using `--pd-duration-slow` so activity is unmistakable; user-turn states (`idle`, `waiting`, `blocked`, `completed`) hold completely still. Under `prefers-reduced-motion: reduce`, stepped animation stops while each state's distinct face and badge remain readable.",
+        "schema": {
+          "component": "PixelBot",
+          "element": "span",
+          "props": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "PixelBot",
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "waiting",
+                  "idle",
+                  "thinking",
+                  "working",
+                  "blocked",
+                  "wake",
+                  "recovering",
+                  "completed"
+                ],
+                "description": "Real machine or agent execution state driving the robot's face and posture."
+              },
+              "variant": {
+                "enum": [
+                  "figure",
+                  "mark"
+                ],
+                "description": "Render only the CRT head mark (for headers, badges, and compact rows)."
+              },
+              "label": {
+                "type": "string",
+                "description": "Optional custom status label overriding the state's default short label."
+              },
+              "showMessage": {
+                "type": "boolean",
+                "description": "Optional speech line shown beneath or beside the label."
+              },
+              "hideLabel": {
+                "type": "boolean",
+                "description": "Hide the text label beside the sprite (keeps accessible aria-label)."
+              },
+              "announce": {
+                "type": "boolean",
+                "description": "Announce state transitions politely via an aria-live region."
+              },
+              "still": {
+                "type": "boolean",
+                "description": "Hold all machine-turn motion still."
+              }
+            }
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "pixeldosa-agent-guide",
       "title": "PixelDosa UI Agent Guide",
       "description": "An instruction file for AI coding agents building with PixelDosa UI, installed into a team's repository so their agent knows not just which component to use but how to use it well. Covers registry setup, a job-to-component selection table, when to start from a Block instead of assembling parts, the non-negotiable UX rules (nothing commits silently, never add Accept all, approvals phrased as consequences with reversibility and impact stated, nothing waiting on the user is animated, shimmer only on active status verbs, a visible Stop during every working state, no faked typing, confidence as tiers not percentages), a mapping table from common agent events to component states, and a pre-finish checklist. Installs as a Claude Code skill; other agents can be pointed at the same file or at the site's llms.txt. Contains no code and adds no dependencies.",
@@ -8535,69 +8800,73 @@
           "--pd-stagger-loose": "100ms"
         },
         "light": {
-          "radius": "0.75rem",
-          "background": "oklch(0.975 0.005 106)",
-          "foreground": "oklch(0.231 0.004 264)",
-          "card": "oklch(0.993 0.003 106)",
-          "card-foreground": "oklch(0.231 0.004 264)",
-          "popover": "oklch(0.993 0.003 106)",
-          "popover-foreground": "oklch(0.231 0.004 264)",
-          "illustration-lilac": "oklch(0.88 0.055 305)",
-          "illustration-peach": "oklch(0.89 0.055 42)",
-          "illustration-butter": "oklch(0.92 0.065 92)",
-          "primary": "oklch(0.231 0.004 264)",
-          "primary-foreground": "oklch(0.993 0.003 106)",
-          "secondary": "oklch(0.948 0.008 99)",
-          "secondary-foreground": "oklch(0.231 0.004 264)",
-          "muted": "oklch(0.948 0.008 99)",
-          "muted-foreground": "oklch(0.493 0.008 268)",
-          "accent": "oklch(0.948 0.008 99)",
-          "accent-foreground": "oklch(0.231 0.004 264)",
-          "destructive": "oklch(0.55 0.22 27)",
+          "radius": "0.5rem",
+          "background": "oklch(0.962 0.015 84)",
+          "foreground": "oklch(0.208 0.016 268)",
+          "card": "oklch(0.986 0.008 86)",
+          "card-foreground": "oklch(0.208 0.016 268)",
+          "popover": "oklch(0.986 0.008 86)",
+          "popover-foreground": "oklch(0.208 0.016 268)",
+          "illustration-lilac": "oklch(0.71 0.145 284)",
+          "illustration-peach": "oklch(0.84 0.145 84)",
+          "illustration-butter": "oklch(0.92 0.065 86)",
+          "primary": "oklch(0.208 0.016 268)",
+          "primary-foreground": "oklch(0.986 0.008 86)",
+          "secondary": "oklch(0.925 0.022 282)",
+          "secondary-foreground": "oklch(0.208 0.016 268)",
+          "muted": "oklch(0.928 0.016 84)",
+          "muted-foreground": "oklch(0.455 0.018 268)",
+          "accent": "oklch(0.895 0.055 284)",
+          "accent-foreground": "oklch(0.208 0.016 268)",
+          "highlight": "oklch(0.875 0.165 94)",
+          "highlight-foreground": "oklch(0.208 0.016 268)",
+          "destructive": "oklch(0.55 0.21 26)",
           "destructive-foreground": "oklch(0.985 0.005 24)",
-          "border": "oklch(0.909 0.008 99)",
-          "input": "oklch(0.850 0.011 101)",
-          "ring": "oklch(0.493 0.008 268)",
-          "agent-working": "oklch(0.506 0.182 265)",
-          "agent-working-soft": "oklch(0.937 0.024 268)",
-          "agent-waiting": "oklch(0.532 0.137 50)",
-          "agent-waiting-soft": "oklch(0.949 0.031 71)",
-          "agent-blocked": "oklch(0.523 0.171 28)",
-          "agent-blocked-soft": "oklch(0.932 0.028 26)",
-          "agent-done": "oklch(0.516 0.119 149)",
-          "agent-done-soft": "oklch(0.942 0.025 149)"
+          "border": "oklch(0.795 0.020 82)",
+          "input": "oklch(0.745 0.022 82)",
+          "ring": "oklch(0.62 0.155 284)",
+          "agent-working": "oklch(0.545 0.175 262)",
+          "agent-working-soft": "oklch(0.935 0.032 262)",
+          "agent-waiting": "oklch(0.545 0.140 88)",
+          "agent-waiting-soft": "oklch(0.955 0.060 94)",
+          "agent-blocked": "oklch(0.535 0.180 26)",
+          "agent-blocked-soft": "oklch(0.934 0.032 26)",
+          "agent-done": "oklch(0.525 0.125 154)",
+          "agent-done-soft": "oklch(0.938 0.042 154)"
         },
         "dark": {
-          "background": "oklch(0.166 0.004 129)",
-          "foreground": "oklch(0.939 0.007 97)",
-          "card": "oklch(0.203 0.004 129)",
-          "card-foreground": "oklch(0.939 0.007 97)",
-          "popover": "oklch(0.203 0.004 129)",
-          "popover-foreground": "oklch(0.939 0.007 97)",
-          "illustration-lilac": "oklch(0.32 0.033 305)",
-          "illustration-peach": "oklch(0.33 0.033 42)",
-          "illustration-butter": "oklch(0.35 0.038 92)",
-          "primary": "oklch(0.939 0.007 97)",
-          "primary-foreground": "oklch(0.166 0.004 129)",
-          "secondary": "oklch(0.245 0.006 122)",
-          "secondary-foreground": "oklch(0.939 0.007 97)",
-          "muted": "oklch(0.245 0.006 122)",
-          "muted-foreground": "oklch(0.711 0.010 100)",
-          "accent": "oklch(0.251 0.006 122)",
-          "accent-foreground": "oklch(0.939 0.007 97)",
-          "destructive": "oklch(0.653 0.184 24)",
+          "background": "oklch(0.165 0.018 228)",
+          "foreground": "oklch(0.948 0.010 90)",
+          "card": "oklch(0.208 0.020 228)",
+          "card-foreground": "oklch(0.948 0.010 90)",
+          "popover": "oklch(0.208 0.020 228)",
+          "popover-foreground": "oklch(0.948 0.010 90)",
+          "illustration-lilac": "oklch(0.62 0.13 284)",
+          "illustration-peach": "oklch(0.76 0.135 82)",
+          "illustration-butter": "oklch(0.36 0.045 86)",
+          "primary": "oklch(0.948 0.010 90)",
+          "primary-foreground": "oklch(0.165 0.018 228)",
+          "secondary": "oklch(0.265 0.028 262)",
+          "secondary-foreground": "oklch(0.948 0.010 90)",
+          "muted": "oklch(0.248 0.020 228)",
+          "muted-foreground": "oklch(0.745 0.018 210)",
+          "accent": "oklch(0.305 0.065 284)",
+          "accent-foreground": "oklch(0.948 0.010 90)",
+          "highlight": "oklch(0.865 0.165 94)",
+          "highlight-foreground": "oklch(0.185 0.018 268)",
+          "destructive": "oklch(0.658 0.185 25)",
           "destructive-foreground": "oklch(0.16 0.02 24)",
-          "border": "oklch(0.278 0.005 122)",
-          "input": "oklch(0.336 0.007 118)",
-          "ring": "oklch(0.68 0.010 100)",
-          "agent-working": "oklch(0.731 0.122 267)",
-          "agent-working-soft": "oklch(0.289 0.052 266)",
-          "agent-waiting": "oklch(0.779 0.127 63)",
-          "agent-waiting-soft": "oklch(0.299 0.038 69)",
-          "agent-blocked": "oklch(0.712 0.147 26)",
-          "agent-blocked-soft": "oklch(0.287 0.042 25)",
-          "agent-done": "oklch(0.761 0.131 152)",
-          "agent-done-soft": "oklch(0.296 0.043 152)"
+          "border": "oklch(0.345 0.026 226)",
+          "input": "oklch(0.395 0.028 226)",
+          "ring": "oklch(0.71 0.145 284)",
+          "agent-working": "oklch(0.68 0.145 258)",
+          "agent-working-soft": "oklch(0.275 0.055 258)",
+          "agent-waiting": "oklch(0.855 0.155 94)",
+          "agent-waiting-soft": "oklch(0.305 0.052 92)",
+          "agent-blocked": "oklch(0.69 0.155 26)",
+          "agent-blocked-soft": "oklch(0.285 0.048 26)",
+          "agent-done": "oklch(0.73 0.125 156)",
+          "agent-done-soft": "oklch(0.285 0.045 156)"
         }
       },
       "css": {
@@ -10426,6 +10695,100 @@
               "description": "Action to run when the primary segment is activated."
             }
           ]
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stepped-progress",
+      "title": "Stepped Progress",
+      "description": "Quantized segmented progress meter and discrete checkpoint trail for multi-step agent runs. Expresses progress in countable blocks and milestone nodes rather than smooth percentages, pairing tabular counters with optional step checklists.",
+      "type": "registry:ui",
+      "categories": [
+        "ai-assisted",
+        "feedback",
+        "motion"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@pixeldosa/pixeldosa-theme"
+      ],
+      "files": [
+        {
+          "path": "../../packages/ui/src/registry/stepped-progress/stepped-progress.tsx",
+          "target": "components/ui/stepped-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Use `variant=\"meter\"` for segmented bars and `variant=\"checkpoints\"` for milestone trails. Keep `total` aligned with real execution stages.",
+      "meta": {
+        "engineeringNotes": "Built as a CSS Grid of discrete cells with native `role=\"progressbar\"` ARIA attributes rather than an HTML `<progress>` element, giving both quantized segment geometry and clean token styling across light and dark modes.",
+        "motionNotes": "Only the active frontier cell pulses gently in opacity (`pd-cell-pulse-opacity`) while `tone=\"working\"`; completed, blocked, and waiting states hold still. Under `prefers-reduced-motion: reduce`, cell color changes communicate progress without pulse animation.",
+        "schema": {
+          "component": "SteppedProgress",
+          "element": "div",
+          "props": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "SteppedProgress",
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "description": "Number of completed steps/segments."
+              },
+              "total": {
+                "type": "number",
+                "description": "Total number of discrete segments (e.g. 5, 8, 10, 12)."
+              },
+              "label": {
+                "type": "string",
+                "description": "Current stage heading shown above the meter."
+              },
+              "meta": {
+                "type": "string",
+                "description": "Optional right-hand estimate or ratio text (uses tabular-nums)."
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SteppedProgressStep"
+                },
+                "description": "Optional discrete steps rendered either as a checklist or checkpoint nodes."
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "$defs": {
+              "SteppedProgressStep": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "done",
+                      "pending",
+                      "blocked",
+                      "active"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "status"
+                ]
+              }
+            }
+          },
+          "events": []
         }
       }
     },

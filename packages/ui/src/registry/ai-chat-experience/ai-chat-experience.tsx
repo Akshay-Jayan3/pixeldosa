@@ -224,8 +224,13 @@ function AIChatExperience({
   return (
     <section
       ref={sectionRef}
+      data-slot="ai-chat-experience"
       aria-label="Chat"
-      className={cn("flex min-h-0 flex-col overflow-hidden rounded-lg border bg-background", className)}
+      className={cn(
+        "flex min-h-0 flex-col overflow-hidden rounded-lg border border-foreground/35 bg-background",
+        "shadow-[inset_0_1px_0_color-mix(in_oklab,var(--background)_70%,transparent),0_3px_0_0_var(--border)]",
+        className
+      )}
       {...props}
     >
       {turns.length === 0 && empty ? (
